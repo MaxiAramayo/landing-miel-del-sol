@@ -53,13 +53,13 @@ export function Galeria() {
         bajada="Fotos del campo, de las colmenas y del trabajo de cada cosecha."
       />
 
-      <div className="mt-12 columns-2 gap-4 lg:columns-3 [&>*]:mb-4">
+      <div className="mt-12 columns-2 gap-2 md:columns-3 lg:columns-4 [&>*]:mb-2">
         {GALERIA.map((item, i) => (
           <button
             key={item.src}
             type="button"
             onClick={() => setAbierta(i)}
-            className="group relative block w-full overflow-hidden rounded-lg shadow-panal"
+            className="group relative block w-full overflow-hidden border border-cacao/10"
             aria-label={`Ampliar foto: ${item.alt}`}
           >
             <div className={`relative w-full ${PROPORCIONES[item.ratio]}`}>
@@ -68,7 +68,7 @@ export function Galeria() {
                 alt={item.alt}
                 fill
                 sizes="(max-width: 1024px) 46vw, 30vw"
-                className="object-cover transition-transform duration-500 ease-suave group-hover:scale-105"
+                className="object-cover transition-transform duration-700 ease-suave group-hover:scale-[1.025]"
               />
             </div>
             <span className="absolute inset-0 bg-noche/0 transition-colors duration-300 group-hover:bg-noche/25" />
@@ -94,7 +94,7 @@ export function Galeria() {
                 alt={foto.alt}
                 fill
                 sizes="90vw"
-                className="rounded-lg object-contain"
+                className="object-contain"
                 priority
               />
             </div>
@@ -128,7 +128,7 @@ export function Galeria() {
             type="button"
             onClick={cerrar}
             aria-label="Cerrar la galería"
-            className="absolute right-3 top-3 flex size-12 items-center justify-center rounded-full bg-crema/10 text-2xl text-crema transition-colors hover:bg-crema/20 sm:right-6 sm:top-6"
+            className="absolute right-3 top-3 flex size-12 items-center justify-center rounded-sm border border-crema/25 bg-noche/40 text-2xl text-crema transition-colors hover:border-crema sm:right-6 sm:top-6"
           >
             ×
           </button>
@@ -154,7 +154,7 @@ function BotonLightbox({
       type="button"
       onClick={onClick}
       aria-label={etiqueta}
-      className={`absolute top-1/2 flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-crema/10 text-3xl leading-none text-crema transition-colors hover:bg-crema/20 ${posicion}`}
+      className={`absolute top-1/2 flex size-12 -translate-y-1/2 items-center justify-center rounded-sm border border-crema/25 bg-noche/40 text-3xl leading-none text-crema transition-colors hover:border-crema ${posicion}`}
     >
       {children}
     </button>

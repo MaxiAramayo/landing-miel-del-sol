@@ -5,17 +5,17 @@ export function Footer() {
   const anio = new Date().getFullYear();
 
   return (
-    <footer className="trama-panal border-t border-oro/20 text-crema">
+    <footer className="textura-panal border-t border-crema/20 text-crema">
       <div className="contenedor py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 text-oro">
+            <div className="flex items-center gap-3 text-crema">
               <Logo className="w-12 shrink-0" titulo="" />
               <div>
-                <p className="font-display text-xl leading-none text-crema">
-                  Miel <span className="italic font-normal">del</span> Sol
+                <p className="font-display text-xl font-medium leading-none text-crema">
+                  Miel del Sol
                 </p>
-                <p className="mt-1.5 text-[0.62rem] uppercase tracking-[0.34em] text-oro">
+                <p className="mt-1.5 text-[0.62rem] uppercase tracking-[0.34em] text-cielo">
                   {SITIO.lema}
                 </p>
               </div>
@@ -27,7 +27,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Secciones del sitio">
-            <h2 className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-oro">
+            <h2 className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-cielo">
               Secciones
             </h2>
             <ul className="mt-4 space-y-2.5">
@@ -35,7 +35,7 @@ export function Footer() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="text-sm text-crema/70 transition-colors hover:text-oro"
+                    className="text-sm text-crema/70 transition-colors hover:text-white"
                   >
                     {item.etiqueta}
                   </a>
@@ -45,7 +45,7 @@ export function Footer() {
           </nav>
 
           <div>
-            <h2 className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-oro">
+            <h2 className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-cielo">
               Contacto
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-crema/70">
@@ -54,7 +54,7 @@ export function Footer() {
                   href={`https://wa.me/${CONTACTO.whatsapp.numero}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-oro"
+                  className="transition-colors hover:text-white"
                 >
                   WhatsApp {CONTACTO.whatsapp.display}
                 </a>
@@ -64,7 +64,7 @@ export function Footer() {
                   href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-oro"
+                  className="transition-colors hover:text-white"
                 >
                   @{CONTACTO.instagram}
                 </a>
@@ -72,7 +72,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${CONTACTO.email}`}
-                  className="transition-colors hover:text-oro"
+                  className="transition-colors hover:text-white"
                 >
                   {CONTACTO.email}
                 </a>
@@ -85,7 +85,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="filete-oro mt-12 h-px w-full" aria-hidden="true" />
+        <div className="mt-12 h-px w-full bg-cielo/35" aria-hidden="true" />
 
         <div className="mt-6 flex flex-col gap-2 text-xs text-crema/45 sm:flex-row sm:items-center sm:justify-between">
           <p>

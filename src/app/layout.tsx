@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Bitter, Public_Sans } from "next/font/google";
 import { SITIO } from "@/data/site";
+import { AbejasAmbiente } from "@/components/ambient/AbejasAmbiente";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { BarraPedidoMovil, CartSheet } from "@/components/cart/CartSheet";
 import { BotonWhatsApp } from "@/components/layout/BotonWhatsApp";
@@ -9,15 +10,15 @@ import { Header } from "@/components/layout/Header";
 import { DatosEstructurados } from "@/components/seo/DatosEstructurados";
 import "./globals.css";
 
-const inter = Inter({
+const publicSans = Public_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-public-sans",
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const bitter = Bitter({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-bitter",
   display: "swap",
 });
 
@@ -84,17 +85,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e0c0a",
+  themeColor: "#17382f",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-AR" className={`${inter.variable} ${fraunces.variable}`}>
+    <html lang="es-AR" className={`${publicSans.variable} ${bitter.variable}`}>
       <body>
         <a
           href="#contenido"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-70 focus:rounded-full focus:bg-oro focus:px-5 focus:py-3 focus:font-semibold focus:text-noche"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-70 focus:rounded-sm focus:bg-oro focus:px-5 focus:py-3 focus:font-semibold focus:text-noche"
         >
           Saltar al contenido
         </a>
@@ -102,6 +103,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           <main id="contenido">{children}</main>
           <Footer />
+          <AbejasAmbiente />
           <CartSheet />
           <BarraPedidoMovil />
           <BotonWhatsApp />

@@ -91,7 +91,7 @@ export function CartSheet() {
       >
         <header className="flex items-center justify-between border-b border-cacao/12 px-5 py-4">
           <div>
-            <h2 className="font-display text-xl font-semibold">Tu pedido</h2>
+            <h2 className="font-display text-xl font-medium">Tu pedido</h2>
             <p className="text-xs text-cacao-tenue">
               {totales.unidades} {pluralizar(totales.unidades, "unidad", "unidades")}
             </p>
@@ -100,7 +100,7 @@ export function CartSheet() {
             ref={botonCerrarRef}
             type="button"
             onClick={cerrarPanel}
-            className="flex size-11 items-center justify-center rounded-full transition-colors hover:bg-cacao/8"
+            className="flex size-11 items-center justify-center rounded-sm border border-cacao/20 transition-colors hover:border-cacao"
             aria-label="Cerrar el pedido"
           >
             <svg viewBox="0 0 24 24" className="size-5" fill="none" aria-hidden="true">
@@ -118,7 +118,7 @@ export function CartSheet() {
           <div
             role="radiogroup"
             aria-label="Tipo de compra"
-            className="flex rounded-full bg-cacao/8 p-1"
+            className="flex border border-cacao/20 p-1"
           >
             {(["minorista", "mayorista"] as const).map((modo) => (
               <button
@@ -127,7 +127,7 @@ export function CartSheet() {
                 role="radio"
                 aria-checked={estado.modo === modo}
                 onClick={() => cambiarModo(modo)}
-                className={`min-h-9 flex-1 rounded-full text-sm font-semibold capitalize transition-colors ${
+                className={`min-h-10 flex-1 rounded-sm text-xs font-bold uppercase tracking-[0.06em] transition-colors ${
                   estado.modo === modo
                     ? "bg-crema text-cacao shadow-panal"
                     : "text-cacao-tenue hover:text-cacao"
@@ -141,10 +141,8 @@ export function CartSheet() {
 
         {vacio ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 text-center">
-            <span aria-hidden="true" className="text-4xl">
-              🍯
-            </span>
-            <p className="font-display text-lg">Todavía no elegiste nada</p>
+            <span aria-hidden="true" className="h-1 w-12 bg-oro" />
+            <p className="font-display text-lg font-medium">Todavía no elegiste nada</p>
             <p className="text-sm text-cacao-tenue">
               Sumá productos y te armamos el mensaje de WhatsApp listo para enviar.
             </p>
@@ -167,7 +165,7 @@ export function CartSheet() {
                 </div>
 
                 <div className="flex flex-col items-end justify-between">
-                  <div className="flex items-center gap-1 rounded-full border border-cacao/18">
+                  <div className="flex items-center gap-1 rounded-sm border border-cacao/25">
                     <BotonCantidad
                       etiqueta={`Quitar una unidad de ${item.nombre}`}
                       onClick={() => establecerCantidad(item.clave, item.cantidad - 1)}
@@ -208,7 +206,7 @@ export function CartSheet() {
                 <span className="text-sm text-cacao-suave">
                   {totales.lineasSinPrecio === totales.lineas ? "Total" : "Subtotal"}
                 </span>
-                <span className="font-display text-xl font-semibold">
+                <span className="font-display text-xl font-medium">
                   {totales.lineasSinPrecio === totales.lineas
                     ? "A confirmar"
                     : formatearPrecioOpcional(totales.totalConocido)}
@@ -286,7 +284,7 @@ function BotonCantidad({
       onClick={onClick}
       disabled={disabled}
       aria-label={etiqueta}
-      className="flex size-9 items-center justify-center rounded-full text-lg leading-none transition-colors hover:bg-cacao/8 disabled:opacity-35"
+      className="flex size-9 items-center justify-center rounded-sm text-lg leading-none transition-colors hover:bg-cacao/8 disabled:opacity-35"
     >
       {children}
     </button>
@@ -304,11 +302,11 @@ export function BarraPedidoMovil() {
   if (totales.unidades === 0 || panelAbierto) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-oro/25 bg-noche/97 px-4 py-3 backdrop-blur-md sm:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-crema/20 bg-monte/97 px-4 py-3 backdrop-blur-md sm:hidden">
       <button
         type="button"
         onClick={abrirPanel}
-        className="flex min-h-12 w-full items-center justify-between rounded-full bg-oro px-5 font-semibold text-noche"
+        className="flex min-h-12 w-full items-center justify-between rounded-sm bg-crema px-5 text-sm font-bold uppercase tracking-[0.06em] text-monte"
       >
         <span>
           Ver pedido · {totales.unidades}{" "}

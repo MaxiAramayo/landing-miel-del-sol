@@ -37,7 +37,7 @@ export function BotonWhatsApp() {
       href={enlaceConsulta()}
       target="_blank"
       rel="noopener noreferrer"
-      className={`fixed right-4 z-40 flex items-center gap-2.5 rounded-full bg-whatsapp py-3 pl-4 pr-5 font-semibold text-[#04301c] shadow-panal-alto transition-all duration-300 ease-suave hover:bg-[#1fbe5b] sm:right-6 ${
+      className={`fixed right-4 z-40 flex size-12 items-center justify-center rounded-sm border border-crema/25 bg-whatsapp font-bold text-white transition-[opacity,transform,background-color] duration-300 ease-suave hover:bg-whatsapp-hondo sm:right-6 sm:w-auto sm:gap-2.5 sm:px-4 ${
         barraPedidoVisible ? "bottom-24 sm:bottom-6" : "bottom-5 sm:bottom-6"
       } ${
         visible
@@ -48,7 +48,7 @@ export function BotonWhatsApp() {
       tabIndex={visible ? 0 : -1}
     >
       <IconoWhatsApp className="size-6" />
-      <span className="text-sm">Escribinos</span>
+      <span className="sr-only text-xs uppercase tracking-[0.08em] sm:not-sr-only">Escribinos</span>
     </a>
   );
 }

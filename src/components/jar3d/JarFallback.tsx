@@ -8,7 +8,7 @@ import Image from "next/image";
  */
 export function JarFallback({ motivo }: { motivo?: "sin-webgl" | "error" }) {
   return (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-carbon">
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-carbon">
       <Image
         src="/fotos/frasco-fallback.jpg"
         alt="Frasco de miel pura de Miel del Sol"

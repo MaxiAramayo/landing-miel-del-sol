@@ -82,21 +82,6 @@ export const GALERIA: readonly Foto[] = [
     ratio: "vertical",
   },
   {
-    src: "/fotos/apiario/revision-campo-generada.jpg",
-    alt: "Revisión de un cuadro en el apiario durante la floración",
-    ratio: "horizontal",
-  },
-  {
-    src: "/fotos/apiario/revision-detalle-generada.jpg",
-    alt: "Apicultora revisando una colmena abierta en el campo",
-    ratio: "vertical",
-  },
-  {
-    src: "/fotos/apiario/trabajo-en-equipo-generada.jpg",
-    alt: "Trabajo en equipo con las colmenas en el monte",
-    ratio: "horizontal",
-  },
-  {
     src: "/fotos/apiario/frascos-terminados.jpg",
     alt: "Frascos de miel etiquetados y listos para entregar",
     ratio: "vertical",

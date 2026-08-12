@@ -17,18 +17,18 @@ export function Proceso() {
         oscuro
       />
 
-      <ol className="relative mt-16 space-y-12 lg:space-y-16">
+      <ol className="relative mt-16 space-y-12 lg:space-y-20">
         {/* Línea vertical que hilvana los pasos en desktop. */}
         <span
           aria-hidden="true"
-          className="absolute left-6 top-4 hidden h-[calc(100%-2rem)] w-px bg-gradient-to-b from-oro/50 via-oro/25 to-transparent lg:block"
+          className="absolute left-6 top-4 hidden h-[calc(100%-2rem)] w-px bg-crema/20 lg:block"
         />
 
         {PROCESO.map((paso, i) => (
           <li key={paso.id} className="relative lg:pl-20">
             <span
               aria-hidden="true"
-              className="absolute left-0 top-0 hidden size-12 items-center justify-center rounded-full border border-oro/40 bg-noche font-display text-lg font-semibold text-oro lg:flex"
+              className="absolute left-0 top-0 hidden size-12 items-center justify-center border border-oro/55 bg-monte font-display text-base font-medium text-oro lg:flex"
             >
               {String(i + 1).padStart(2, "0")}
             </span>
@@ -39,10 +39,10 @@ export function Proceso() {
               }`}
             >
               <div>
-                <p className="font-display text-lg font-semibold text-oro lg:hidden">
+                <p className="etiqueta-cosecha text-oro lg:hidden">
                   Paso {String(i + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-1 font-display text-fluid-xl font-semibold lg:mt-0">
+                <h3 className="mt-2 font-display text-fluid-xl font-medium lg:mt-0">
                   {paso.titulo}
                 </h3>
                 <p className="mt-3 text-fluid-base leading-relaxed text-crema/75">
@@ -53,7 +53,7 @@ export function Proceso() {
                 </p>
               </div>
 
-              <figure className="relative aspect-4/3 overflow-hidden rounded-lg border border-oro/15">
+              <figure className="relative aspect-4/3 overflow-hidden border border-crema/15">
                 <Image
                   src={paso.foto}
                   alt={paso.titulo}

@@ -14,7 +14,7 @@ export const PROCESO: readonly PasoProceso[] = [
       "Durante toda la temporada recorremos el apiario para ver cómo viene cada colmena: si la reina está poniendo, si hay reservas, si la familia está sana.",
     detalle:
       "Trabajamos con humo suave y el mínimo tiempo de apertura posible. Una colmena abierta de más se enfría y se estresa, y eso se paga después en producción.",
-    foto: "/fotos/apiario/revision-campo-generada.jpg",
+    foto: "/fotos/apiario/trabajo-en-colmenas.jpg",
   },
   {
     id: "cosecha",

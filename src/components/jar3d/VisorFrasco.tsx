@@ -55,7 +55,7 @@ export function VisorFrasco({ className }: { className?: string }) {
     <div className={className}>
       <div
         ref={contenedor}
-        className="relative aspect-4/5 w-full overflow-hidden rounded-xl border border-oro/20 bg-carbon sm:aspect-square"
+        className="relative aspect-4/5 w-full overflow-hidden border border-crema/20 bg-carbon sm:aspect-square"
       >
         {capacidad.estado === "sin-webgl" ? (
           <JarFallback motivo="sin-webgl" />
@@ -79,7 +79,7 @@ export function VisorFrasco({ className }: { className?: string }) {
             <button
               type="button"
               onClick={() => setGirando((v) => !v)}
-              className="absolute right-3 top-3 flex size-11 items-center justify-center rounded-full bg-noche/60 text-crema/80 backdrop-blur transition-colors hover:bg-noche/85 hover:text-oro"
+              className="absolute right-3 top-3 flex size-11 items-center justify-center rounded-sm border border-crema/20 bg-noche/60 text-crema/80 backdrop-blur transition-colors hover:border-oro hover:text-oro"
               aria-label={girando ? "Pausar el giro" : "Reanudar el giro"}
             >
               <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden="true">
@@ -106,7 +106,7 @@ export function VisorFrasco({ className }: { className?: string }) {
             role="radio"
             aria-checked={tamano === opcion}
             onClick={() => setTamano(opcion)}
-            className={`min-h-11 min-w-20 rounded-full border px-5 text-sm font-semibold transition-colors ${
+            className={`min-h-11 min-w-20 rounded-sm border px-5 text-sm font-semibold transition-colors ${
               tamano === opcion
                 ? "border-oro bg-oro text-noche"
                 : "border-oro/30 text-crema/75 hover:border-oro/70 hover:text-oro"

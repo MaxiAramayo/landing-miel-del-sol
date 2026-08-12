@@ -39,26 +39,26 @@ export function ProductoCard({ producto }: { producto: Producto }) {
   const insignia = ETIQUETA_DISPONIBILIDAD[producto.disponibilidad];
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-lg bg-crema-suave shadow-panal transition-shadow duration-300 hover:shadow-panal-alto">
+    <article className="group flex flex-col overflow-hidden border-b border-r border-cacao/20 bg-crema-suave [contain-intrinsic-size:auto_640px] [content-visibility:auto]">
       <div className="relative aspect-square overflow-hidden">
         <Image
           src={producto.foto}
           alt={producto.nombre}
           fill
           sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
-          className={`object-cover transition-transform duration-500 ease-suave group-hover:scale-105 ${
+          className={`object-cover transition-transform duration-700 ease-suave group-hover:scale-[1.025] ${
             agotado ? "grayscale" : ""
           }`}
         />
         {insignia && (
-          <span className="absolute left-3 top-3 rounded-full bg-noche/85 px-3 py-1 text-[0.66rem] font-semibold uppercase tracking-wider text-oro">
+          <span className="absolute left-0 top-0 bg-monte px-3 py-2 text-[0.66rem] font-bold uppercase tracking-wider text-oro">
             {insignia}
           </span>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-xl font-semibold leading-tight">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="font-display text-xl font-medium leading-tight">
           {producto.nombre}
         </h3>
         <p className="mt-2 text-fluid-sm leading-relaxed text-cacao-suave">
@@ -69,9 +69,9 @@ export function ProductoCard({ producto }: { producto: Producto }) {
           {producto.caracteristicas.map((caracteristica) => (
             <li
               key={caracteristica}
-              className="flex gap-2 text-xs leading-snug text-cacao-tenue"
+              className="flex gap-2 border-t border-cacao/10 pt-1.5 text-xs leading-snug text-cacao-tenue"
             >
-              <span aria-hidden="true" className="mt-1.5 size-1 shrink-0 rounded-full bg-oro" />
+              <span aria-hidden="true" className="mt-1.5 h-px w-3 shrink-0 bg-oro-tenue" />
               {caracteristica}
             </li>
           ))}
@@ -94,7 +94,7 @@ export function ProductoCard({ producto }: { producto: Producto }) {
                   role="radio"
                   aria-checked={activa}
                   onClick={() => setPresentacionId(opcion.id)}
-                  className={`min-h-9 rounded-full border px-3.5 text-sm font-medium transition-colors ${
+                  className={`min-h-10 rounded-sm border px-3.5 text-xs font-bold transition-colors ${
                     activa
                       ? "border-cacao bg-cacao text-crema"
                       : "border-cacao/25 text-cacao-suave hover:border-cacao/55"
@@ -112,7 +112,7 @@ export function ProductoCard({ producto }: { producto: Producto }) {
             <p className="text-xs text-cacao-tenue">
               {formatearPresentacion(presentacion.cantidad, presentacion.unidad)}
             </p>
-            <p className="font-display text-xl font-semibold">
+            <p className="font-display text-xl font-medium">
               {formatearPrecioOpcional(presentacion.precio)}
             </p>
           </div>

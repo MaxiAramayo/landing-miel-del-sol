@@ -10,7 +10,7 @@ type Tono = "claro" | "hondo" | "oscuro" | "panal";
 const FONDOS: Record<Tono, string> = {
   claro: "bg-crema text-cacao",
   hondo: "bg-crema-hondo text-cacao",
-  oscuro: "bg-noche text-crema",
+  oscuro: "textura-panal text-crema",
   panal: "trama-panal text-crema",
 };
 
@@ -29,7 +29,7 @@ export function Section({
     <section
       id={id}
       // scroll-mt compensa el header fijo al navegar por anclas.
-      className={`scroll-mt-24 py-20 sm:py-28 ${FONDOS[tono]} ${className ?? ""}`}
+      className={`scroll-mt-24 border-t border-cacao/15 py-20 sm:py-28 lg:py-32 ${FONDOS[tono]} ${className ?? ""}`}
     >
       <div className="contenedor">{children}</div>
     </section>
@@ -41,7 +41,7 @@ export function EncabezadoSeccion({
   titulo,
   bajada,
   oscuro = false,
-  centrado = true,
+  centrado = false,
 }: {
   ojo?: string;
   titulo: ReactNode;
@@ -50,20 +50,20 @@ export function EncabezadoSeccion({
   centrado?: boolean;
 }) {
   return (
-    <header className={`max-w-2xl ${centrado ? "mx-auto text-center" : ""}`}>
+    <header className={`max-w-3xl ${centrado ? "mx-auto text-center" : ""}`}>
       {ojo && (
         <p
-          className={`text-[0.7rem] font-semibold uppercase tracking-[0.32em] ${
+          className={`etiqueta-cosecha ${
             oscuro ? "text-oro" : "text-oro-tinta"
           }`}
         >
           {ojo}
         </p>
       )}
-      <h2 className="mt-3 text-fluid-2xl font-semibold">{titulo}</h2>
+      <h2 className="mt-4 text-fluid-2xl font-medium">{titulo}</h2>
       {bajada && (
         <p
-          className={`mt-4 text-fluid-base ${
+          className={`mt-5 max-w-2xl text-fluid-base leading-relaxed ${
             oscuro ? "text-crema/75" : "text-cacao-suave"
           }`}
         >
@@ -71,7 +71,7 @@ export function EncabezadoSeccion({
         </p>
       )}
       <div
-        className={`filete-oro mt-7 h-px w-32 ${centrado ? "mx-auto" : ""}`}
+        className={`filete-oro mt-8 h-1 w-14 ${centrado ? "mx-auto" : ""}`}
         aria-hidden="true"
       />
     </header>

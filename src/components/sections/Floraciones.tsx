@@ -17,30 +17,30 @@ export function Floraciones() {
         }
       />
 
-      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-14 grid border-t border-cacao/30 lg:grid-cols-2">
         {FLORACIONES.map((floracion) => (
           <article
             key={floracion.id}
-            className="group flex flex-col overflow-hidden rounded-lg bg-crema-suave shadow-panal transition-shadow duration-300 hover:shadow-panal-alto"
+            className="group grid border-b border-cacao/30 bg-crema-hondo lg:grid-cols-[0.9fr_1.1fr] lg:odd:border-r"
           >
-            <div className="relative aspect-4/3 overflow-hidden">
+            <div className="relative aspect-4/3 overflow-hidden lg:aspect-auto lg:min-h-80">
               <Image
                 src={floracion.foto}
                 alt={`Floración de ${floracion.nombre}`}
                 fill
                 sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
-                className="object-cover transition-transform duration-500 ease-suave group-hover:scale-105"
+                className="object-cover transition-transform duration-700 ease-suave group-hover:scale-[1.025]"
               />
               <span
-                className="absolute bottom-3 left-3 size-9 rounded-full border-2 border-crema shadow-panal"
+                className="absolute bottom-0 left-0 h-3 w-20 border-r border-t border-crema/60"
                 style={{ backgroundColor: floracion.colorMiel }}
                 aria-hidden="true"
               />
             </div>
 
-            <div className="flex flex-1 flex-col p-5">
-              <h3 className="font-display text-xl font-semibold">{floracion.nombre}</h3>
-              <p className="mt-0.5 text-xs italic text-cacao-tenue">{floracion.especie}</p>
+            <div className="flex flex-1 flex-col p-6 lg:p-7">
+              <h3 className="font-display text-fluid-xl font-medium">{floracion.nombre}</h3>
+              <p className="mt-1 text-xs italic text-cacao-tenue">{floracion.especie}</p>
               {floracion.creditoFoto && (
                 <a
                   href={floracion.creditoFoto.url}
@@ -56,18 +56,18 @@ export function Floraciones() {
                 {floracion.perfil}
               </p>
 
-              <ul className="mt-4 flex flex-wrap gap-1.5">
+              <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 border-y border-cacao/15 py-3">
                 {floracion.notas.map((nota) => (
                   <li
                     key={nota}
-                    className="rounded-full bg-oro/15 px-2.5 py-1 text-[0.68rem] font-medium text-oro-tinta"
+                    className="etiqueta-cosecha text-oro-tinta before:mr-2 before:content-['·']"
                   >
                     {nota}
                   </li>
                 ))}
               </ul>
 
-              <dl className="mt-4 space-y-1.5 border-t border-cacao/10 pt-4 text-xs text-cacao-suave">
+              <dl className="mt-4 space-y-1.5 text-xs text-cacao-suave">
                 <div className="flex gap-2">
                   <dt className="font-semibold text-cacao">Floración:</dt>
                   <dd>{mesesEnTexto(floracion.meses)}</dd>
@@ -94,11 +94,11 @@ function CalendarioFloracion() {
   const mesActual = new Date().getMonth();
 
   return (
-    <div className="mt-16">
-      <h3 className="text-center font-display text-fluid-xl font-semibold">
+    <div className="mt-20 border-t border-cacao/30 pt-10">
+      <h3 className="font-display text-fluid-xl font-medium">
         Calendario de la temporada
       </h3>
-      <p className="mx-auto mt-2 max-w-xl text-center text-fluid-sm text-cacao-suave">
+      <p className="mt-3 max-w-xl text-fluid-sm text-cacao-suave">
         La cosecha va de septiembre a marzo. Cada miel se cosecha apenas termina su
         floración, para que no se mezcle con la siguiente.
       </p>
@@ -134,7 +134,7 @@ function CalendarioFloracion() {
                     {actual && (
                       <span
                         aria-hidden="true"
-                        className="mx-auto mt-1.5 block size-1.5 rounded-full bg-ambar"
+                        className="mx-auto mt-1.5 block size-1.5 bg-ambar"
                       />
                     )}
                   </th>
@@ -148,7 +148,7 @@ function CalendarioFloracion() {
                 <th scope="row" className="py-2.5 pr-4 text-left font-medium">
                   <span className="flex items-center gap-2">
                     <span
-                      className="size-3 shrink-0 rounded-full"
+                      className="size-3 shrink-0"
                       style={{ backgroundColor: floracion.colorMiel }}
                       aria-hidden="true"
                     />
@@ -161,7 +161,7 @@ function CalendarioFloracion() {
                   return (
                     <td key={mes.indice} className="px-1 py-2.5">
                       <div
-                        className={`mx-auto h-2.5 rounded-full ${
+                        className={`mx-auto h-2.5 ${
                           florece ? "" : "bg-cacao/8"
                         }`}
                         style={florece ? { backgroundColor: floracion.colorMiel } : undefined}

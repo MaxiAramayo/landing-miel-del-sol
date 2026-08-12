@@ -10,22 +10,22 @@ type Tamano = "sm" | "md" | "lg";
  * por debajo, ni siquiera el chico.
  */
 const BASE =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full font-semibold " +
-  "transition-[transform,background-color,color,box-shadow] duration-200 ease-suave " +
-  "active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border font-bold uppercase tracking-[0.08em] " +
+  "transition-[transform,background-color,color,border-color] duration-200 ease-suave " +
+  "active:translate-y-px disabled:pointer-events-none disabled:opacity-45";
 
 const VARIANTES: Record<Variante, string> = {
-  oro: "bg-oro text-noche hover:bg-oro-claro shadow-panal",
-  whatsapp: "bg-whatsapp text-[#04301c] hover:bg-[#1fbe5b] shadow-panal",
-  contorno: "border border-cacao/25 text-cacao hover:border-cacao/50 hover:bg-cacao/5",
-  "contorno-claro": "border border-oro/45 text-oro hover:border-oro hover:bg-oro/10",
-  sutil: "bg-cacao/8 text-cacao hover:bg-cacao/14",
+  oro: "border-oro bg-oro text-noche hover:border-oro-claro hover:bg-oro-claro",
+  whatsapp: "border-whatsapp bg-whatsapp text-white hover:border-whatsapp-hondo hover:bg-whatsapp-hondo",
+  contorno: "border-cacao/35 text-cacao hover:border-cacao hover:bg-cacao hover:text-crema",
+  "contorno-claro": "border-crema/45 text-crema hover:border-crema hover:bg-crema hover:text-monte",
+  sutil: "border-cacao/10 bg-cacao/8 text-cacao hover:bg-cacao/14",
 };
 
 const TAMANOS: Record<Tamano, string> = {
-  sm: "px-4 text-sm",
-  md: "px-6 py-3 text-fluid-sm",
-  lg: "px-8 py-4 text-fluid-base",
+  sm: "px-4 text-xs",
+  md: "px-6 py-3 text-sm",
+  lg: "px-7 py-4 text-sm",
 };
 
 type BotonProps<T extends ElementType> = {

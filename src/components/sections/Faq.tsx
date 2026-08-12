@@ -12,14 +12,14 @@ export function Faq() {
 
       {/* <details> nativo: se abre y cierra sin JavaScript, es accesible por
           teclado de fábrica y el buscador puede leer el contenido igual. */}
-      <div className="mx-auto mt-12 max-w-3xl divide-y divide-cacao/12 border-y border-cacao/12">
+      <div className="mt-12 max-w-4xl divide-y divide-cacao/20 border-y border-cacao/30">
         {FAQ.map((item) => (
           <details key={item.pregunta} className="group">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-display text-fluid-lg font-semibold marker:content-none">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 font-display text-fluid-lg font-medium marker:content-none">
               {item.pregunta}
               <span
                 aria-hidden="true"
-                className="grid size-8 shrink-0 place-items-center rounded-full border border-cacao/22 text-lg leading-none transition-transform duration-300 ease-suave group-open:rotate-45"
+                className="grid size-9 shrink-0 place-items-center rounded-sm border border-cacao/35 text-lg leading-none transition-transform duration-300 ease-suave group-open:rotate-45"
               >
                 +
               </span>

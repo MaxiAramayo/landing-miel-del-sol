@@ -7,7 +7,7 @@ import { enlaceConsulta } from "@/lib/whatsapp";
 export function Mayorista() {
   return (
     <Section id="mayorista" tono="oscuro">
-      <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
         <div>
           <EncabezadoSeccion
             ojo="Venta por mayor"
@@ -25,10 +25,7 @@ export function Mayorista() {
           <ul className="mt-8 space-y-4">
             {MAYORISTA.condiciones.map((condicion) => (
               <li key={condicion} className="flex gap-3 text-fluid-sm text-crema/75">
-                <span
-                  aria-hidden="true"
-                  className="mt-2 size-1.5 shrink-0 rotate-45 bg-oro"
-                />
+                <span aria-hidden="true" className="mt-3 h-px w-4 shrink-0 bg-oro" />
                 {condicion}
               </li>
             ))}
@@ -50,7 +47,7 @@ export function Mayorista() {
           </Boton>
         </div>
 
-        <figure className="relative aspect-4/3 overflow-hidden rounded-xl border border-oro/20">
+        <figure className="relative aspect-4/3 overflow-hidden border border-crema/20">
           <Image
             src="/fotos/mayorista.jpg"
             alt="Cajas de frascos de miel preparadas para despacho mayorista"

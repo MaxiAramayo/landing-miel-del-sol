@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { SITIO } from "@/data/site";
-import { FOTOS_NOSOTROS } from "@/data/galeria";
 import { EncabezadoSeccion, Section } from "@/components/ui/Section";
 
 const PILARES = [
@@ -30,8 +29,8 @@ export function Nosotros() {
   return (
     <Section id="nosotros" tono="claro">
       <EncabezadoSeccion
-        ojo="Nuestro trabajo"
-        titulo="Apicultura de monte, hecha en casa"
+        ojo="Quién está detrás"
+        titulo="La misma familia cuida la colmena y entrega el frasco"
         bajada={
           <>
             Miel del Sol nació en {SITIO.localidad}, entre el algarrobo y el mistol del
@@ -41,46 +40,30 @@ export function Nosotros() {
         }
       />
 
-      <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:items-center">
-        <div className="grid grid-cols-2 gap-4">
-          {FOTOS_NOSOTROS.map((foto, i) => (
-            <div
-              key={foto.src}
-              className={`relative overflow-hidden rounded-lg shadow-panal ${
-                i === 0 ? "aspect-4/5 translate-y-4" : "aspect-3/4"
-              }`}
-            >
-              <Image
-                src={foto.src}
-                alt={foto.alt}
-                fill
-                sizes="(max-width: 1024px) 45vw, 24vw"
-                className="object-cover"
-              />
-            </div>
-          ))}
-        </div>
+      <div className="mt-16 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
+        <figure>
+          <div className="relative aspect-[5/6] overflow-hidden bg-cacao/10 sm:aspect-[4/3] lg:aspect-[5/6]">
+            <Image
+              src="/fotos/apiario/campo-colmenas-propio.jpg"
+              alt="Colmenas de Miel del Sol entre la floración amarilla"
+              fill
+              sizes="(max-width: 1024px) 100vw, 55vw"
+              className="object-cover object-center"
+            />
+          </div>
+          <figcaption className="mt-3 flex justify-between gap-4 border-t border-cacao/35 pt-3 text-xs text-cacao-suave">
+            <span>Campo y colmenas propias</span>
+            <span>{SITIO.localidad}, {SITIO.provincia}</span>
+          </figcaption>
+        </figure>
 
-        <dl className="grid gap-7 sm:grid-cols-2 lg:gap-8">
-          {PILARES.map((pilar, i) => (
-            <div key={pilar.titulo} className="relative">
-              {/* Numeración editorial: le da estructura visual al bloque sin
-                  agregar iconografía genérica (lo que más delataría "plantilla
-                  AI"). El dígitos vive en el rincón, con poco peso. */}
-              <span
-                aria-hidden="true"
-                className="absolute -top-1 right-0 font-display text-3xl font-semibold text-cacao/10"
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <dt className="flex items-center gap-2.5 font-display text-lg font-semibold">
-                <span
-                  aria-hidden="true"
-                  className="inline-block size-2 shrink-0 rotate-45 bg-oro"
-                />
+        <dl className="border-t border-cacao/35">
+          {PILARES.map((pilar) => (
+            <div key={pilar.titulo} className="grid gap-2 border-b border-cacao/20 py-6 sm:grid-cols-[10rem_1fr] lg:grid-cols-1 xl:grid-cols-[10rem_1fr]">
+              <dt className="font-display text-lg font-medium leading-tight">
                 {pilar.titulo}
               </dt>
-              <dd className="mt-2 text-fluid-sm leading-relaxed text-cacao-suave">
+              <dd className="text-fluid-sm leading-relaxed text-cacao-suave">
                 {pilar.texto}
               </dd>
             </div>
