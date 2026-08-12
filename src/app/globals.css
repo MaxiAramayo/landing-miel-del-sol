@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Sistema de diseño Miel del Sol
+   Derivado de la marca: etiqueta negra con filete dorado + logo crema/cacao.
+   --------------------------------------------------------------------------- */
+
+@theme {
+  /* Fondos oscuros — el negro de la etiqueta */
+  --color-noche: #0e0c0a;
+  --color-carbon: #17130f;
+  --color-carbon-alto: #221b15;
+
+  /* Crema — el fondo del logo */
+  --color-crema: #fdf6e9;
+  --color-crema-suave: #fffbf3;
+  --color-crema-hondo: #f5e9d3;
+
+  /* Cacao — el marrón del logo, texto principal sobre crema */
+  --color-cacao: #3b2412;
+  --color-cacao-suave: #6b4a2c;
+  --color-cacao-tenue: #8f6f52;
+
+  /* Oro — filete de la etiqueta.
+     `oro` sólo sobre fondos oscuros; `oro-tinta` para texto sobre crema (AA). */
+  --color-oro: #c9a227;
+  --color-oro-claro: #e8c86a;
+  --color-oro-tenue: #8a7434;
+  --color-oro-tinta: #8a6a12;
+
+  /* Ámbar — la miel misma */
+  --color-ambar: #d98e17;
+  --color-ambar-hondo: #a85d06;
+
+  /* WhatsApp, para el CTA */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hondo: #128c7e;
+
+  /* Tipografía */
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Escala fluida: crece con el viewport sin breakpoints */
+  --text-fluid-sm: clamp(0.875rem, 0.84rem + 0.18vw, 1rem);
+  --text-fluid-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-fluid-lg: clamp(1.125rem, 1.03rem + 0.47vw, 1.375rem);
+  --text-fluid-xl: clamp(1.375rem, 1.2rem + 0.87vw, 1.875rem);
+  --text-fluid-2xl: clamp(1.75rem, 1.42rem + 1.63vw, 2.75rem);
+  --text-fluid-3xl: clamp(2.25rem, 1.66rem + 2.93vw, 4rem);
+
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+
+  --shadow-panal: 0 1px 2px rgb(59 36 18 / 0.04), 0 8px 24px -8px rgb(59 36 18 / 0.12);
+  --shadow-panal-alto: 0 2px 4px rgb(59 36 18 / 0.06), 0 20px 48px -12px rgb(59 36 18 / 0.22);
+  --shadow-oro: 0 0 0 1px rgb(201 162 39 / 0.35), 0 12px 40px -12px rgb(201 162 39 / 0.4);
+
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* El header sticky no debe tapar la sección al navegar por anclas */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    /*
+     * El corte va acá y no sólo en el body. Puesto únicamente en el body, la
+     * propagación al viewport no es confiable: medimos un <html> de 533 px en
+     * un viewport de 360 con todo el árbol del body correctamente contenido en
+     * 360. En la raíz no hay ambigüedad de propagación.
+     *
+     * `clip` y no `hidden` a propósito: `hidden` crea un contenedor de scroll
+     * y rompe `position: sticky` en los descendientes.
+     */
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-crema);
+    color: var(--color-cacao);
+    font-family: var(--font-sans);
+    font-size: var(--text-fluid-base);
+    line-height: 1.65;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    line-height: 1.1;
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Foco visible y consistente en toda la página, no sólo por teclado */
+  :focus-visible {
+    outline: 2px solid var(--color-ambar-hondo);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+  }
+
+  ::selection {
+    background-color: var(--color-oro);
+    color: var(--color-noche);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Utilidades de marca
+   --------------------------------------------------------------------------- */
+
+@utility contenedor {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Filete dorado degradado: el borde de la etiqueta, reutilizado en la web */
+@utility filete-oro {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-oro-tenue) 15%,
+    var(--color-oro) 50%,
+    var(--color-oro-tenue) 85%,
+    transparent
+  );
+}
+
+@utility texto-oro {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-oro-tenue),
+    var(--color-oro-claro) 45%,
+    var(--color-oro) 70%,
+    var(--color-oro-claro)
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+/* Trama de panal para los bloques oscuros, igual que el fondo de la etiqueta */
+@utility trama-panal {
+  background-color: var(--color-noche);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='96' viewBox='0 0 56 96'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.13' stroke-width='1'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z'/%3E%3Cpath d='M28 48 L56 64 L56 96 L28 112 L0 96 L0 64 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 96px;
+}
+
+@utility panel-oscuro {
+  background-color: var(--color-carbon);
+  color: var(--color-crema);
+}

@@ -1,0 +1,138 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { NAVEGACION } from "@/data/site";
+import { useCarrito } from "@/components/cart/CartProvider";
+import { Logo } from "@/components/ui/Logo";
+
+export function Header() {
+  const [desplazado, setDesplazado] = useState(false);
+  const [menuAbierto, setMenuAbierto] = useState(false);
+  const { totales, abrirPanel } = useCarrito();
+
+  // El header arranca transparente sobre el hero oscuro y se vuelve sólido al
+  // scrollear, para que no compita con el logo del hero.
+  useEffect(() => {
+    const alScrollear = () => setDesplazado(window.scrollY > 24);
+    alScrollear();
+    window.addEventListener("scroll", alScrollear, { passive: true });
+    return () => window.removeEventListener("scroll", alScrollear);
+  }, []);
+
+  // Cerrar el menú con Escape, como cualquier overlay.
+  useEffect(() => {
+    if (!menuAbierto) return;
+    const alTeclear = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuAbierto(false);
+    };
+    window.addEventListener("keydown", alTeclear);
+    return () => window.removeEventListener("keydown", alTeclear);
+  }, [menuAbierto]);
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ease-suave ${
+        desplazado || menuAbierto
+          ? "bg-noche/95 shadow-lg backdrop-blur-md"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="contenedor flex h-18 items-center justify-between gap-4 py-3">
+        <a
+          href="#inicio"
+          className="flex items-center gap-2.5 text-oro"
+          aria-label="Miel del Sol, ir al inicio"
+        >
+          <Logo className="w-9 shrink-0" titulo="" />
+          <span className="font-display text-lg leading-none text-crema">
+            Miel <span className="italic font-normal">del</span> Sol
+          </span>
+        </a>
+
+        <nav aria-label="Principal" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {NAVEGACION.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className="rounded-full px-3.5 py-2 text-sm font-medium text-crema/80 transition-colors hover:bg-crema/10 hover:text-oro"
+                >
+                  {item.etiqueta}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={abrirPanel}
+            className="relative flex min-h-11 items-center gap-2 rounded-full border border-oro/40 px-4 text-sm font-semibold text-oro transition-colors hover:bg-oro/10"
+            aria-label={
+              totales.unidades > 0
+                ? `Abrir pedido, ${totales.unidades} unidades`
+                : "Abrir pedido, vacío"
+            }
+          >
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" aria-hidden="true">
+              <path
+                d="M6 7h12l-1 12.5a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 7Zm3 0V5.6A3 3 0 0 1 12 2.7a3 3 0 0 1 3 2.9V7"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span className="hidden sm:inline">Pedido</span>
+            {totales.unidades > 0 && (
+              <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-oro text-[0.68rem] font-bold text-noche">
+                {totales.unidades > 99 ? "99+" : totales.unidades}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMenuAbierto((v) => !v)}
+            className="flex size-11 items-center justify-center rounded-full text-crema transition-colors hover:bg-crema/10 lg:hidden"
+            aria-expanded={menuAbierto}
+            aria-controls="menu-movil"
+            aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
+          >
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" aria-hidden="true">
+              <path
+                d={menuAbierto ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"}
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="menu-movil"
+        hidden={!menuAbierto}
+        className="border-t border-oro/15 bg-noche/98 backdrop-blur-md lg:hidden"
+      >
+        <nav aria-label="Principal móvil" className="contenedor py-3">
+          <ul className="flex flex-col">
+            {NAVEGACION.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  onClick={() => setMenuAbierto(false)}
+                  className="flex min-h-12 items-center border-b border-crema/8 text-crema/85 transition-colors hover:text-oro"
+                >
+                  {item.etiqueta}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}
