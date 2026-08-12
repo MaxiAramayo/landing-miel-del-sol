@@ -28,6 +28,8 @@ export const metadata: Metadata = {
     template: `%s · ${SITIO.nombre}`,
   },
   description: SITIO.descripcion,
+  applicationName: SITIO.nombre,
+  referrer: "origin-when-cross-origin",
   keywords: [
     "miel",
     `miel ${SITIO.localidad}`,
@@ -41,7 +43,10 @@ export const metadata: Metadata = {
     "apicultura Santiago del Estero",
   ],
   authors: [{ name: SITIO.nombre }],
+  creator: SITIO.nombre,
+  publisher: SITIO.nombre,
   alternates: { canonical: "/" },
+  formatDetection: { email: false, address: false, telephone: false },
   openGraph: {
     type: "website",
     locale: "es_AR",
@@ -49,13 +54,32 @@ export const metadata: Metadata = {
     siteName: SITIO.nombre,
     title: `${SITIO.nombre} · ${SITIO.lema}`,
     description: SITIO.descripcion,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${SITIO.nombre} · ${SITIO.bajada}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITIO.nombre} · ${SITIO.lema}`,
     description: SITIO.descripcion,
+    images: ["/opengraph-image"],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   category: "food",
 };
 

@@ -1,14 +1,10 @@
+import Image from "next/image";
+
 /**
  * Isotipo de Miel del Sol: sol, abeja y laureles.
  *
- * ⚠️ PROVISORIO — es una reconstrucción en SVG del logo original, hecha para
- * que el sitio se vea completo mientras no esté el archivo real. Tiene la misma
- * composición (sol arriba, abeja al centro, laureles a los costados) pero la
- * tipografía manuscrita del logo verdadero no se puede reproducir sin la fuente.
- *
- * Para reemplazarlo: dejar el archivo en `public/brand/logo.svg` y cambiar los
- * usos de <Logo /> por <Image src="/brand/logo.svg" … />. El resto del sitio no
- * necesita tocarse: nadie depende de este SVG salvo el header y el hero.
+ * Isotipo simplificado de la marca para espacios pequeños, como el header.
+ * El logotipo completo original vive en `public/brand/miel-del-sol.png`.
  */
 export function Logo({
   className,
@@ -118,14 +114,13 @@ function HojasLaurel({ lado }: { lado: "izq" | "der" }) {
  */
 export function LogoCompleto({ className }: { className?: string }) {
   return (
-    <div className={`flex flex-col items-center ${className ?? ""}`}>
-      <Logo className="w-24 sm:w-28" />
-      <p className="mt-3 font-display text-fluid-2xl leading-none tracking-tight">
-        Miel <span className="italic font-normal">del</span> Sol
-      </p>
-      <p className="mt-2 text-[0.68rem] uppercase tracking-[0.42em] opacity-80">
-        Miel pura de abeja
-      </p>
-    </div>
+    <Image
+      src="/brand/miel-del-sol.png"
+      alt="Miel del Sol · Dulzura Friense"
+      width={690}
+      height={690}
+      priority
+      className={className}
+    />
   );
 }

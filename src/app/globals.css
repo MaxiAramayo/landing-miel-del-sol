@@ -185,3 +185,23 @@
   background-color: var(--color-carbon);
   color: var(--color-crema);
 }
+
+/* Marca de scroll del hero: un punto que cae por la línea y reaparece.
+   Definido acá y no con `animation` arbitraria de Tailwind para que
+   `prefers-reduced-motion` lo pueda silenciar desde el base layer. */
+@keyframes deslizar {
+  0% {
+    transform: translateY(-0.75rem);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(2.5rem);
+    opacity: 0;
+  }
+}

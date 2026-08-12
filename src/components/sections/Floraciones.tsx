@@ -88,6 +88,11 @@ export function Floraciones() {
 }
 
 function CalendarioFloracion() {
+  // Mes actual para resaltar la columna "en curso". En estático corre en build;
+  // como la temporada es de setiembre a marzo, fuera de ella nada se ilumina y
+  // el calendario se ve igual —que es justo lo que uno esperaría fuera de cosecha.
+  const mesActual = new Date().getMonth();
+
   return (
     <div className="mt-16">
       <h3 className="text-center font-display text-fluid-xl font-semibold">
@@ -112,17 +117,29 @@ function CalendarioFloracion() {
               <th scope="col" className="w-28 pb-3 text-left font-semibold sm:w-40">
                 Floración
               </th>
-              {MESES_TEMPORADA.map((mes) => (
-                <th
-                  key={mes.indice}
-                  scope="col"
-                  className="pb-3 text-center text-xs font-semibold uppercase tracking-wider text-cacao-suave"
-                >
-                  <abbr title={mes.largo} className="no-underline">
-                    {mes.corto}
-                  </abbr>
-                </th>
-              ))}
+              {MESES_TEMPORADA.map((mes) => {
+                const actual = mes.indice === mesActual;
+                return (
+                  <th
+                    key={mes.indice}
+                    scope="col"
+                    aria-current={actual ? "date" : undefined}
+                    className="pb-3 text-center text-xs font-semibold uppercase tracking-wider text-cacao-suave"
+                  >
+                    <abbr title={mes.largo} className="no-underline">
+                      {mes.corto}
+                    </abbr>
+                    {/* Punto ámbar debajo del mes en curso. Sutil a propósito:
+                        no compite con las barras de floración. */}
+                    {actual && (
+                      <span
+                        aria-hidden="true"
+                        className="mx-auto mt-1.5 block size-1.5 rounded-full bg-ambar"
+                      />
+                    )}
+                  </th>
+                );
+              })}
             </tr>
           </thead>
           <tbody>
@@ -140,6 +157,7 @@ function CalendarioFloracion() {
                 </th>
                 {MESES_TEMPORADA.map((mes) => {
                   const florece = floracion.meses.includes(mes.indice);
+                  const actual = mes.indice === mesActual;
                   return (
                     <td key={mes.indice} className="px-1 py-2.5">
                       <div
@@ -149,7 +167,10 @@ function CalendarioFloracion() {
                         style={florece ? { backgroundColor: floracion.colorMiel } : undefined}
                       >
                         <span className="sr-only">
-                          {florece ? `Florece en ${mes.largo}` : `No florece en ${mes.largo}`}
+                          {florece
+                            ? `Florece en ${mes.largo}`
+                            : `No florece en ${mes.largo}`}
+                          {actual ? " (mes en curso)" : ""}
                         </span>
                       </div>
                     </td>
