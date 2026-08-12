@@ -1,6 +1,5 @@
 import { SELLOS, SITIO } from "@/data/site";
 import { Boton, IconoWhatsApp } from "@/components/ui/Boton";
-import { Logo } from "@/components/ui/Logo";
 import { VisorFrasco } from "@/components/jar3d/VisorFrasco";
 import { enlaceConsulta } from "@/lib/whatsapp";
 
@@ -17,11 +16,7 @@ export function Hero() {
       <div className="contenedor relative pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           <div className="text-center lg:text-left">
-            <div className="flex justify-center lg:justify-start">
-              <Logo className="w-20 text-oro sm:w-24" titulo="" />
-            </div>
-
-            <p className="mt-6 text-[0.7rem] font-semibold uppercase tracking-[0.36em] text-oro">
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.36em] text-oro">
               {SITIO.localidad} · {SITIO.provincia}
             </p>
 
@@ -67,6 +62,22 @@ export function Hero() {
 
           <VisorFrasco className="mx-auto w-full max-w-md lg:max-w-none" />
         </div>
+      </div>
+
+      {/* Marca de scroll al pie del hero: una línea fina con un punto que
+          desliza, lo bastante chica para no competir con el frasco. Sólo en
+          desktop: en mobile el scroll-tap es la interacción principal y el
+          cartel suma ruido sin aportar. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-6 hidden justify-center lg:flex"
+      >
+        <span className="flex flex-col items-center gap-2 text-oro/50">
+          <span className="text-[0.6rem] uppercase tracking-[0.34em]">Scroll</span>
+          <span className="relative h-10 w-px overflow-hidden bg-oro/20">
+            <span className="absolute inset-x-0 top-0 h-3 animate-[deslizar_2.4s_ease-in-out_infinite] bg-oro" />
+          </span>
+        </span>
       </div>
     </section>
   );

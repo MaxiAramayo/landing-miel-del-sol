@@ -62,8 +62,17 @@ export function Nosotros() {
         </div>
 
         <dl className="grid gap-7 sm:grid-cols-2 lg:gap-8">
-          {PILARES.map((pilar) => (
-            <div key={pilar.titulo}>
+          {PILARES.map((pilar, i) => (
+            <div key={pilar.titulo} className="relative">
+              {/* Numeración editorial: le da estructura visual al bloque sin
+                  agregar iconografía genérica (lo que más delataría "plantilla
+                  AI"). El dígitos vive en el rincón, con poco peso. */}
+              <span
+                aria-hidden="true"
+                className="absolute -top-1 right-0 font-display text-3xl font-semibold text-cacao/10"
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <dt className="flex items-center gap-2.5 font-display text-lg font-semibold">
                 <span
                   aria-hidden="true"

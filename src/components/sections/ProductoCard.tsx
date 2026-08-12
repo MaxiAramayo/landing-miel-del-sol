@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useCarrito } from "@/components/cart/CartProvider";
 import { Boton } from "@/components/ui/Boton";
@@ -21,6 +21,15 @@ export function ProductoCard({ producto }: { producto: Producto }) {
     () =>
       producto.presentaciones.find((v) => v.destacada)?.id ?? producto.presentaciones[0].id,
   );
+
+  // Confirmación efímera: el botón cambia a "Agregado" un instante, para
+  // dar feedback aunque el panel se abra encima. Se apaga solo.
+  const [confirmado, setConfirmado] = useState(false);
+  useEffect(() => {
+    if (!confirmado) return;
+    const t = setTimeout(() => setConfirmado(false), 1400);
+    return () => clearTimeout(t);
+  }, [confirmado]);
 
   const presentacion =
     producto.presentaciones.find((v) => v.id === presentacionId) ??
@@ -112,13 +121,16 @@ export function ProductoCard({ producto }: { producto: Producto }) {
             variante={agotado ? "sutil" : "oro"}
             tamano="sm"
             disabled={agotado}
-            onClick={() => agregar(producto, presentacion)}
+            onClick={() => {
+              agregar(producto, presentacion);
+              setConfirmado(true);
+            }}
             aria-label={`Agregar ${producto.nombre} de ${formatearPresentacion(
               presentacion.cantidad,
               presentacion.unidad,
             )} al pedido`}
           >
-            {agotado ? "Sin stock" : "Agregar"}
+            {agotado ? "Sin stock" : confirmado ? "Agregado ✓" : "Agregar"}
           </Boton>
         </div>
       </div>

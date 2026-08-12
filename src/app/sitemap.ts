@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITIO } from "@/data/site";
+import { PRODUCTOS } from "@/data/products";
+import { GALERIA } from "@/data/galeria";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -8,6 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
+      images: [
+        `${SITIO.url}/fotos/hero-apiario.jpg`,
+        ...PRODUCTOS.map((producto) => `${SITIO.url}${producto.foto}`),
+        ...GALERIA.map((foto) => `${SITIO.url}${foto.src}`),
+      ],
     },
   ];
 }

@@ -6,17 +6,16 @@ import { formatearPresentacion } from "@/lib/format";
 /**
  * JSON-LD para Google.
  *
- * `LocalBusiness` es lo que hace que el negocio pueda aparecer en búsquedas
- * locales tipo "miel en Frías" y en el panel de la derecha. `Product` describe
- * el catálogo, y `FAQPage` habilita el desplegable de preguntas en los
- * resultados.
+ * `LocalBusiness` ayuda a los buscadores a interpretar el negocio en búsquedas
+ * locales tipo "miel en Frías". `Product` describe el catálogo y `FAQPage`
+ * hace explícitas las preguntas frecuentes.
  *
- * Nota sobre precios: mientras el catálogo no tenga importes, las ofertas
- * declaran sólo moneda y disponibilidad. Publicar `price: 0` sería declarar
- * un dato falso en un formato que Google lee como verdad.
+ * Nota sobre precios: mientras el catálogo no tenga importes, los productos no
+ * publican una oferta estructurada. Publicar `price: 0` sería declarar un dato
+ * falso en un formato que Google lee como verdad.
  */
 export function DatosEstructurados() {
-  const grafo = [negocio(), ...PRODUCTOS.map(producto), preguntas()];
+  const grafo = [sitioWeb(), negocio(), ...PRODUCTOS.map(producto), preguntas()];
 
   return (
     <script
@@ -34,6 +33,17 @@ export function DatosEstructurados() {
   );
 }
 
+function sitioWeb() {
+  return {
+    "@type": "WebSite",
+    "@id": `${SITIO.url}/#sitio-web`,
+    name: SITIO.nombre,
+    url: SITIO.url,
+    inLanguage: "es-AR",
+    publisher: { "@id": `${SITIO.url}/#negocio` },
+  };
+}
+
 function negocio() {
   return {
     "@type": ["LocalBusiness", "FoodEstablishment"],
@@ -45,6 +55,7 @@ function negocio() {
     telephone: `+${CONTACTO.whatsapp.numero}`,
     email: CONTACTO.email,
     image: `${SITIO.url}/opengraph-image`,
+    logo: `${SITIO.url}/brand/miel-del-sol.png`,
     address: {
       "@type": "PostalAddress",
       addressLocality: SITIO.localidad,
@@ -64,6 +75,12 @@ function negocio() {
       { "@type": "Country", name: SITIO.pais },
     ],
     knowsLanguage: "es-AR",
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: `+${CONTACTO.whatsapp.numero}`,
+      contactType: "sales",
+      availableLanguage: "Spanish",
+    },
   };
 }
 
@@ -73,21 +90,33 @@ function producto(p: (typeof PRODUCTOS)[number]) {
     "@id": `${SITIO.url}/#producto-${p.id}`,
     name: p.nombre,
     description: p.descripcion,
+    image: `${SITIO.url}${p.foto}`,
+    url: `${SITIO.url}/#productos`,
+    sku: p.id,
     category: p.categoria === "miel" ? "Miel" : "Derivados de la colmena",
     brand: { "@type": "Brand", name: SITIO.nombre },
-    offers: p.presentaciones.map((v) => ({
-      "@type": "Offer",
-      name: `${p.nombre} ${formatearPresentacion(v.cantidad, v.unidad)}`,
-      priceCurrency: "ARS",
-      ...(v.precio === null ? {} : { price: v.precio }),
-      availability:
-        p.disponibilidad === "agotado"
-          ? "https://schema.org/OutOfStock"
-          : p.disponibilidad === "por-temporada"
-            ? "https://schema.org/LimitedAvailability"
-            : "https://schema.org/InStock",
-      seller: { "@id": `${SITIO.url}/#negocio` },
-    })),
+    ...(p.presentaciones.some((presentacion) => presentacion.precio !== null)
+      ? {
+          offers: p.presentaciones
+            .filter((presentacion) => presentacion.precio !== null)
+            .map((presentacion) => ({
+              "@type": "Offer",
+              name: `${p.nombre} ${formatearPresentacion(
+                presentacion.cantidad,
+                presentacion.unidad,
+              )}`,
+              priceCurrency: "ARS",
+              price: presentacion.precio,
+              availability:
+                p.disponibilidad === "agotado"
+                  ? "https://schema.org/OutOfStock"
+                  : p.disponibilidad === "por-temporada"
+                    ? "https://schema.org/LimitedAvailability"
+                    : "https://schema.org/InStock",
+              seller: { "@id": `${SITIO.url}/#negocio` },
+            })),
+        }
+      : {}),
   };
 }
 
