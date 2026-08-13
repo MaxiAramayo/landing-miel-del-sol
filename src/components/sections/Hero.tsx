@@ -58,7 +58,7 @@ export function Hero() {
             aria-hidden="true"
             className="absolute inset-0 bg-linear-to-t from-noche/48 via-transparent to-noche/18 lg:bg-linear-to-r lg:from-monte/25 lg:via-transparent lg:to-transparent"
           />
-          <figcaption className="absolute bottom-5 left-5 right-5 flex items-end justify-between border-t border-white/55 pt-3 text-white sm:bottom-8 sm:left-8 sm:right-8">
+          <figcaption className="absolute bottom-5 left-5 right-5 flex items-end justify-between border-t border-crema-suave/55 pt-3 text-crema-suave sm:bottom-8 sm:left-8 sm:right-8">
             <span className="etiqueta-cosecha">Apiario propio</span>
             <span className="text-right text-xs leading-snug">
               Floración de temporada

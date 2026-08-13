@@ -7,21 +7,21 @@ const PERFILES = [
     floraciones: "Tusca · Chañar",
     descripcion:
       "Florales, claras y de final corto. Son una buena entrada para el desayuno, el yogur o una infusión.",
-    color: "#e7b54b",
+    color: "#c89d2a",
   },
   {
     intensidad: "Redonda",
     floraciones: "Algarrobo · Multifloral",
     descripcion:
       "Equilibradas y cálidas. Funcionan todos los días, solas, con quesos suaves o dentro de una receta.",
-    color: "#c8811a",
+    color: "#7a5a1f",
   },
   {
     intensidad: "Intensa",
     floraciones: "Mistol · Quebracho blanco",
     descripcion:
       "Oscuras, persistentes y con carácter. Para quien busca una miel que se haga notar en cada cucharada.",
-    color: "#a9631a",
+    color: "#2e2113",
   },
 ] as const;
 

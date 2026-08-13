@@ -23,10 +23,10 @@ export default function Imagen() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0e0c0a",
+          backgroundColor: "#1c150e",
           backgroundImage:
-            "radial-gradient(circle at 50% 8%, rgba(201,162,39,0.22), transparent 58%)",
-          color: "#fdf6e9",
+            "radial-gradient(circle at 50% 8%, rgba(200,157,42,0.22), transparent 58%)",
+          color: "#fef7e9",
           fontFamily: "Georgia, serif",
           position: "relative",
         }}
@@ -40,20 +40,20 @@ export default function Imagen() {
             left: 28,
             width: size.width - 56,
             height: size.height - 56,
-            border: "2px solid rgba(201,162,39,0.55)",
+            border: "2px solid rgba(200,157,42,0.55)",
             borderRadius: 12,
             display: "flex",
           }}
         />
 
-        <div style={{ display: "flex", fontSize: 74, color: "#c9a227" }}>☀</div>
+        <div style={{ display: "flex", fontSize: 74, color: "#c89d2a" }}>☀</div>
 
         <div
           style={{
             marginTop: 6,
             fontSize: 20,
             letterSpacing: 14,
-            color: "#c9a227",
+            color: "#c89d2a",
             display: "flex",
           }}
         >
@@ -66,7 +66,7 @@ export default function Imagen() {
             fontSize: 104,
             fontStyle: "italic",
             fontWeight: 700,
-            color: "#e8c86a",
+            color: "#c89d2a",
             display: "flex",
           }}
         >
@@ -80,7 +80,7 @@ export default function Imagen() {
             marginTop: 30,
             width: 320,
             height: 2,
-            backgroundColor: "rgba(201,162,39,0.6)",
+            backgroundColor: "rgba(200,157,42,0.6)",
             display: "flex",
           }}
         />
@@ -90,7 +90,7 @@ export default function Imagen() {
             marginTop: 26,
             fontSize: 28,
             letterSpacing: 4,
-            color: "rgba(253,246,233,0.72)",
+            color: "rgba(254,247,233,0.72)",
             fontFamily: "system-ui, sans-serif",
             display: "flex",
           }}

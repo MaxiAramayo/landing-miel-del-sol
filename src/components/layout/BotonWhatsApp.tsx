@@ -37,7 +37,7 @@ export function BotonWhatsApp() {
       href={enlaceConsulta()}
       target="_blank"
       rel="noopener noreferrer"
-      className={`fixed right-4 z-40 flex size-12 items-center justify-center rounded-sm border border-crema/25 bg-whatsapp font-bold text-white transition-[opacity,transform,background-color] duration-300 ease-suave hover:bg-whatsapp-hondo sm:right-6 sm:w-auto sm:gap-2.5 sm:px-4 ${
+      className={`fixed right-4 z-40 flex size-12 items-center justify-center rounded-sm border border-crema/25 bg-whatsapp font-bold text-crema-suave transition-[opacity,transform,background-color] duration-300 ease-suave hover:bg-whatsapp-hondo sm:right-6 sm:w-auto sm:gap-2.5 sm:px-4 ${
         barraPedidoVisible ? "bottom-24 sm:bottom-6" : "bottom-5 sm:bottom-6"
       } ${
         visible

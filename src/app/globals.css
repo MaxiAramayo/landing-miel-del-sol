@@ -2,36 +2,36 @@
 
 /*
  * Miel del Sol — bitácora de cosecha.
- * Los colores salen de las fotos propias: cielo abierto, floración amarilla,
- * monte verde, tierra húmeda y la tinta oscura de la etiqueta.
+ * La paleta toma la tinta oscura, la miel tostada y el papel crema de la
+ * identidad de Miel del Sol.
  */
 @theme {
-  --color-noche: #171910;
-  --color-carbon: #23251b;
-  --color-carbon-alto: #303327;
+  --color-noche: #1c150e;
+  --color-carbon: #2e2113;
+  --color-carbon-alto: #7a5a1f;
 
-  --color-crema: #f3eedc;
-  --color-crema-suave: #fffdf4;
-  --color-crema-hondo: #e7dda9;
+  --color-crema: #f3e6cf;
+  --color-crema-suave: #fef7e9;
+  --color-crema-hondo: #f3e6cf;
 
-  --color-cacao: #201d14;
-  --color-cacao-suave: #4e4a3b;
-  --color-cacao-tenue: #6f6a58;
+  --color-cacao: #2e2113;
+  --color-cacao-suave: #7a5a1f;
+  --color-cacao-tenue: #7a5a1f;
 
-  --color-oro: #f0b800;
-  --color-oro-claro: #ffd94a;
-  --color-oro-tenue: #b98a00;
-  --color-oro-tinta: #765600;
+  --color-oro: #c89d2a;
+  --color-oro-claro: #c89d2a;
+  --color-oro-tenue: #7a5a1f;
+  --color-oro-tinta: #7a5a1f;
 
-  --color-ambar: #d87422;
-  --color-ambar-hondo: #9a4219;
+  --color-ambar: #c89d2a;
+  --color-ambar-hondo: #7a5a1f;
 
-  --color-monte: #17382f;
-  --color-monte-claro: #315a4b;
-  --color-cielo: #9bc7d5;
+  --color-monte: #1c150e;
+  --color-monte-claro: #2e2113;
+  --color-cielo: #f3e6cf;
 
-  --color-whatsapp: #207a53;
-  --color-whatsapp-hondo: #15563d;
+  --color-whatsapp: #7a5a1f;
+  --color-whatsapp-hondo: #2e2113;
 
   --font-display: var(--font-bitter), Rockwell, ui-serif, Georgia, serif;
   --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
@@ -49,9 +49,9 @@
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
 
-  --shadow-panal: 0 1px 0 rgb(23 56 47 / 0.12);
-  --shadow-panal-alto: 0 16px 40px -28px rgb(23 56 47 / 0.42);
-  --shadow-oro: 0 0 0 1px rgb(240 184 0 / 0.4);
+  --shadow-panal: 0 1px 0 rgb(46 33 19 / 0.12);
+  --shadow-panal-alto: 0 16px 40px -28px rgb(46 33 19 / 0.42);
+  --shadow-oro: 0 0 0 1px rgb(200 157 42 / 0.4);
 
   --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -147,14 +147,14 @@
 /* Panal grabado: suma materialidad sin competir con el texto ni las fotos. */
 @utility textura-panal {
   background-color: var(--color-monte);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='48.497' viewBox='0 0 84 48.497'%3E%3Cpath d='M14 0h28l14 24.249h28M14 48.497h28l14-24.248M14 0 0 24.249l14 24.248' fill='none' stroke='%23315a4b' stroke-opacity='.46' stroke-width='1'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='48.497' viewBox='0 0 84 48.497'%3E%3Cpath d='M14 0h28l14 24.249h28M14 48.497h28l14-24.248M14 0 0 24.249l14 24.248' fill='none' stroke='%237a5a1f' stroke-opacity='.46' stroke-width='1'/%3E%3C/svg%3E");
   background-position: center top;
   background-size: 84px 48.497px;
 }
 
 @utility trama-panal {
   background-color: var(--color-monte);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='48.497' viewBox='0 0 84 48.497'%3E%3Cpath d='M14 0h28l14 24.249h28M14 48.497h28l14-24.248M14 0 0 24.249l14 24.248' fill='none' stroke='%23315a4b' stroke-opacity='.46' stroke-width='1'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='48.497' viewBox='0 0 84 48.497'%3E%3Cpath d='M14 0h28l14 24.249h28M14 48.497h28l14-24.248M14 0 0 24.249l14 24.248' fill='none' stroke='%237a5a1f' stroke-opacity='.46' stroke-width='1'/%3E%3C/svg%3E");
   background-position: center top;
   background-size: 84px 48.497px;
 }
@@ -205,7 +205,7 @@
   display: block;
   width: 2.25rem;
   opacity: 0;
-  filter: drop-shadow(0 2px 2px rgb(32 29 20 / 0.22));
+  filter: drop-shadow(0 2px 2px rgb(46 33 19 / 0.22));
   will-change: transform, opacity;
 }
 

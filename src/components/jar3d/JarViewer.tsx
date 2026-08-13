@@ -43,16 +43,16 @@ export function JarViewer({
         gl.transmissionResolutionScale = calidad === "alta" ? 1 : 0.5;
       }}
     >
-      <color attach="background" args={["#0b0908"]} />
+      <color attach="background" args={["#1c150e"]} />
       <CupulaEstudio />
 
       <ambientLight intensity={0.75} />
-      <directionalLight position={[3, 5, 4]} intensity={3.2} color="#fff2d8" />
-      <directionalLight position={[-4, 2, -3]} intensity={1.6} color="#e8c86a" />
+      <directionalLight position={[3, 5, 4]} intensity={3.2} color="#fef7e9" />
+      <directionalLight position={[-4, 2, -3]} intensity={1.6} color="#c89d2a" />
       {/* Luz baja y cálida detrás de la miel: es la que le da el brillo de
           ámbar encendido, en vez de un marrón apagado. */}
-      <pointLight position={[0, -0.9, -1.4]} intensity={3.5} color="#ff9e1b" distance={5} />
-      <pointLight position={[0, -1.4, 1.6]} intensity={2} color="#d98e17" distance={6} />
+      <pointLight position={[0, -0.9, -1.4]} intensity={3.5} color="#c89d2a" distance={5} />
+      <pointLight position={[0, -1.4, 1.6]} intensity={2} color="#7a5a1f" distance={6} />
 
       <Suspense fallback={null}>
         <JarModel tamano={tamano} girando={girando} calidad={calidad} />
@@ -65,14 +65,14 @@ export function JarViewer({
           hacen leer el vidrio como vidrio.
         */}
         <Environment resolution={calidad === "alta" ? 256 : 128} frames={1}>
-          <color attach="background" args={["#0a0908"]} />
+          <color attach="background" args={["#1c150e"]} />
           <Lightformer
             form="rect"
             intensity={5}
             position={[0, 3, 2]}
             scale={[8, 3, 1]}
             rotation={[-Math.PI / 2.6, 0, 0]}
-            color="#fff6e4"
+            color="#fef7e9"
           />
           <Lightformer
             form="rect"
@@ -80,7 +80,7 @@ export function JarViewer({
             position={[-3, 0.5, 1]}
             scale={[1.2, 5, 1]}
             rotation={[0, Math.PI / 2.4, 0]}
-            color="#e8c86a"
+            color="#c89d2a"
           />
           <Lightformer
             form="rect"
@@ -88,7 +88,7 @@ export function JarViewer({
             position={[3, 0.5, 1]}
             scale={[1.2, 5, 1]}
             rotation={[0, -Math.PI / 2.4, 0]}
-            color="#ffd89b"
+            color="#f3e6cf"
           />
           <Lightformer
             form="circle"
@@ -96,7 +96,7 @@ export function JarViewer({
             position={[0, -2.5, 1]}
             scale={[4, 4, 1]}
             rotation={[Math.PI / 2, 0, 0]}
-            color="#a85d06"
+            color="#7a5a1f"
           />
         </Environment>
       </Suspense>
@@ -133,11 +133,11 @@ function CupulaEstudio() {
     // La v de la esfera va de 0 abajo a 1 arriba, y el canvas dibuja de arriba
     // hacia abajo: por eso el cielo va primero.
     const degradado = ctx.createLinearGradient(0, 0, 0, 512);
-    degradado.addColorStop(0, "#090807");
-    degradado.addColorStop(0.4, "#171008");
-    degradado.addColorStop(0.55, "#4a3211");
-    degradado.addColorStop(0.68, "#1a1209");
-    degradado.addColorStop(1, "#070605");
+    degradado.addColorStop(0, "#1c150e");
+    degradado.addColorStop(0.4, "#2e2113");
+    degradado.addColorStop(0.55, "#7a5a1f");
+    degradado.addColorStop(0.68, "#2e2113");
+    degradado.addColorStop(1, "#1c150e");
     ctx.fillStyle = degradado;
     ctx.fillRect(0, 0, 8, 512);
 

@@ -95,8 +95,8 @@ export function JarModel({
             filete de luz que trepa y baja en el borde superior del líquido. */}
         <mesh geometry={geometriaMiel} castShadow>
           <meshPhysicalMaterial
-            color="#e39115"
-            emissive="#a35405"
+            color="#c89d2a"
+            emissive="#7a5a1f"
             emissiveIntensity={0.6}
             roughness={0.2}
             metalness={0.05}
@@ -116,7 +116,7 @@ export function JarModel({
           <meshStandardMaterial
             map={texturaEtiqueta}
             emissiveMap={texturaEtiqueta}
-            emissive="#ffffff"
+            emissive="#fef7e9"
             emissiveIntensity={0.28}
             roughness={0.55}
             metalness={0.1}
@@ -135,8 +135,8 @@ export function JarModel({
             clearcoat={1}
             clearcoatRoughness={0.08}
             envMapIntensity={1.8}
-            color="#ffffff"
-            attenuationColor="#e8dcc0"
+            color="#fef7e9"
+            attenuationColor="#f3e6cf"
             attenuationDistance={4}
             side={THREE.DoubleSide}
             transparent
@@ -151,7 +151,7 @@ export function JarModel({
           <mesh>
             <cylinderGeometry args={[tapa.radio, tapa.radio, tapa.altura, SEGMENTOS]} />
             <meshStandardMaterial
-              color="#c9a227"
+              color="#c89d2a"
               roughness={0.3}
               metalness={0.95}
               envMapIntensity={1.3}
@@ -162,7 +162,7 @@ export function JarModel({
             <cylinderGeometry
               args={[tapa.radio * 1.008, tapa.radio * 1.008, tapa.altura * 0.34, SEGMENTOS]}
             />
-            <meshStandardMaterial color="#8f6b12" roughness={0.5} metalness={0.9} />
+            <meshStandardMaterial color="#7a5a1f" roughness={0.5} metalness={0.9} />
           </mesh>
           {/* Escalón del borde superior: aro abierto, más ancho y más claro.
               El cilindro principal lo tapa por dentro, así que sólo asoma el
@@ -172,7 +172,7 @@ export function JarModel({
               args={[tapa.radio * 1.02, tapa.radio * 1.02, ESCALON_TAPA, SEGMENTOS, 1, true]}
             />
             <meshStandardMaterial
-              color="#e8c86a"
+              color="#c89d2a"
               roughness={0.22}
               metalness={1}
               envMapIntensity={1.4}

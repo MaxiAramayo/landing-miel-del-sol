@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 type Tono = "claro" | "hondo" | "oscuro" | "panal";
 
 const FONDOS: Record<Tono, string> = {
-  claro: "bg-crema text-cacao",
+  claro: "bg-crema-suave text-cacao",
   hondo: "bg-crema-hondo text-cacao",
   oscuro: "textura-panal text-crema",
   panal: "trama-panal text-crema",

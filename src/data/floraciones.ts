@@ -13,7 +13,7 @@ export const FLORACIONES: readonly Floracion[] = [
     nombre: "Tusca",
     especie: "Vachellia aroma",
     meses: [8, 9],
-    colorMiel: "#E7B54B",
+    colorMiel: "#C89D2A",
     perfil:
       "La primera floración de la temporada. Miel ámbar clara, muy perfumada, de dulzor floral y directo.",
     notas: ["Floral intenso", "Dulce limpio", "Final corto"],
@@ -30,7 +30,7 @@ export const FLORACIONES: readonly Floracion[] = [
     nombre: "Chañar",
     especie: "Geoffroea decorticans",
     meses: [8, 9],
-    colorMiel: "#E0A83C",
+    colorMiel: "#C89D2A",
     perfil:
       "Miel clara y suave, de las más delicadas del monte. Muy buscada en la zona por su sabor amable.",
     notas: ["Suave", "Notas dulces a fruta madura", "Poco persistente"],
@@ -47,7 +47,7 @@ export const FLORACIONES: readonly Floracion[] = [
     nombre: "Algarrobo",
     especie: "Prosopis alba y Prosopis nigra",
     meses: [9, 10],
-    colorMiel: "#D79A2B",
+    colorMiel: "#C89D2A",
     perfil:
       "La miel emblema del monte santiagueño. Ámbar clara, de dulzor redondo y aroma cálido a madera dulce.",
     notas: ["Vainilla suave", "Caramelo claro", "Amaderado gentil"],
@@ -64,7 +64,7 @@ export const FLORACIONES: readonly Floracion[] = [
     nombre: "Mistol",
     especie: "Ziziphus mistol",
     meses: [9, 10, 11],
-    colorMiel: "#A9631A",
+    colorMiel: "#7A5A1F",
     perfil:
       "La más intensa de todas. Ámbar oscura, densa, con carácter y un dejo balsámico que no pasa desapercibido.",
     notas: ["Frutal maduro", "Amaderado", "Toque balsámico"],
@@ -81,7 +81,7 @@ export const FLORACIONES: readonly Floracion[] = [
     nombre: "Quebracho blanco",
     especie: "Aspidosperma quebracho-blanco",
     meses: [10, 11, 0],
-    colorMiel: "#B87519",
+    colorMiel: "#7A5A1F",
     perfil:
       "Floración de pleno verano. Miel ámbar de sabor firme y persistente, con un amargor final apenas insinuado.",
     notas: ["Intenso", "Levemente amargo al final", "Persistente"],
@@ -98,7 +98,7 @@ export const FLORACIONES: readonly Floracion[] = [
     nombre: "Multifloral del monte",
     especie: "Mezcla de floraciones nativas",
     meses: [8, 9, 10, 11, 0, 1, 2],
-    colorMiel: "#C8811A",
+    colorMiel: "#7A5A1F",
     perfil:
       "El monte entero en un frasco. Cambia de cosecha en cosecha según qué floreció más ese año, y esa es la gracia.",
     notas: ["Complejo", "Distinto en cada cosecha", "Equilibrado"],

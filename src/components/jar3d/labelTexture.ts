@@ -14,10 +14,10 @@ import { CONTACTO, SITIO } from "@/data/site";
  * sin necesidad de tres archivos distintos.
  */
 
-const NEGRO = "#0e0c0a";
-const ORO = "#c9a227";
-const ORO_CLARO = "#e8c86a";
-const CREMA = "#f3e4c4";
+const NEGRO = "#1c150e";
+const ORO = "#c89d2a";
+const ORO_CLARO = "#c89d2a";
+const CREMA = "#f3e6cf";
 
 export type OpcionesEtiqueta = {
   gramos: number;
@@ -69,7 +69,7 @@ function fondo(ctx: CanvasRenderingContext2D, ancho: number, alto: number) {
 
 function panal(ctx: CanvasRenderingContext2D, ancho: number, alto: number) {
   const r = alto * 0.075;
-  ctx.strokeStyle = "rgba(201,162,39,0.16)";
+  ctx.strokeStyle = "rgba(200,157,42,0.16)";
   ctx.lineWidth = 1.5;
 
   for (let fila = -1; fila * r * 1.5 < alto + r; fila++) {
@@ -100,7 +100,7 @@ function filetes(ctx: CanvasRenderingContext2D, ancho: number, alto: number) {
   ctx.lineWidth = alto * 0.008;
   ctx.strokeRect(margen, margen, ancho - margen * 2, alto - margen * 2);
 
-  ctx.strokeStyle = "rgba(201,162,39,0.5)";
+  ctx.strokeStyle = "rgba(200,157,42,0.5)";
   ctx.lineWidth = alto * 0.003;
   const m2 = margen * 1.55;
   ctx.strokeRect(m2, m2, ancho - m2 * 2, alto - m2 * 2);
@@ -127,7 +127,7 @@ function zonaNutricional(
   ctx.fillText("Información", cx, y + alto * 0.075);
   ctx.fillText("nutricional", cx, y + alto * 0.13);
 
-  ctx.strokeStyle = "rgba(201,162,39,0.45)";
+  ctx.strokeStyle = "rgba(200,157,42,0.45)";
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(x + 8, y + alto * 0.16);
@@ -135,7 +135,7 @@ function zonaNutricional(
   ctx.stroke();
 
   // Renglones insinuados: a esta escala el texto real sería ilegible igual.
-  ctx.strokeStyle = "rgba(243,228,196,0.32)";
+  ctx.strokeStyle = "rgba(243,230,207,0.32)";
   for (let i = 0; i < 8; i++) {
     const yy = y + alto * 0.2 + i * alto * 0.052;
     ctx.beginPath();
@@ -163,7 +163,7 @@ function zonaProducto(
   ctx.font = `700 ${alto * 0.11}px Georgia, serif`;
   ctx.fillText(formatearPresentacion(gramos, "g"), x, cy - alto * 0.09);
 
-  ctx.fillStyle = "rgba(243,228,196,0.72)";
+  ctx.fillStyle = "rgba(243,230,207,0.72)";
   ctx.font = `${alto * 0.042}px Helvetica, Arial, sans-serif`;
   ctx.fillText("Industria Argentina", x, cy - alto * 0.03);
 
@@ -202,7 +202,7 @@ function zonaMarca(
   ctx.ellipse(cx, cy, r * 0.95, r, 0, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.strokeStyle = "rgba(201,162,39,0.45)";
+  ctx.strokeStyle = "rgba(200,157,42,0.45)";
   ctx.lineWidth = alto * 0.003;
   ctx.beginPath();
   ctx.ellipse(cx, cy, r * 0.85, r * 0.9, 0, 0, Math.PI * 2);
@@ -236,7 +236,7 @@ function zonaMarca(
     cy + alto * 0.27,
   );
   ctx.font = `${alto * 0.034}px Helvetica, Arial, sans-serif`;
-  ctx.fillStyle = "rgba(243,228,196,0.6)";
+  ctx.fillStyle = "rgba(243,230,207,0.6)";
   ctx.fillText(`${formatearPresentacion(gramos, "g")} · 100% natural`, cx, cy + alto * 0.335);
 }
 
@@ -293,13 +293,13 @@ function zonaContacto(ctx: CanvasRenderingContext2D, cx: number, cy: number, alt
   ctx.font = `italic 700 ${alto * 0.085}px Georgia, serif`;
   ctx.fillText("Miel del Sol", cx, cy - alto * 0.24);
 
-  ctx.fillStyle = "rgba(243,228,196,0.82)";
+  ctx.fillStyle = "rgba(243,230,207,0.82)";
   ctx.font = `${alto * 0.042}px Helvetica, Arial, sans-serif`;
   ctx.fillText("El sabor auténtico de nuestra tierra,", cx, cy - alto * 0.14);
   ctx.fillText("cosechado con amor y respeto", cx, cy - alto * 0.085);
   ctx.fillText("por las abejas.", cx, cy - alto * 0.03);
 
-  ctx.strokeStyle = "rgba(201,162,39,0.5)";
+  ctx.strokeStyle = "rgba(200,157,42,0.5)";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(cx - alto * 0.16, cy + alto * 0.02);
@@ -309,7 +309,7 @@ function zonaContacto(ctx: CanvasRenderingContext2D, cx: number, cy: number, alt
   ctx.fillStyle = ORO;
   ctx.font = `${alto * 0.044}px Helvetica, Arial, sans-serif`;
   ctx.fillText(`@${CONTACTO.instagram}`, cx, cy + alto * 0.11);
-  ctx.fillStyle = "rgba(243,228,196,0.72)";
+  ctx.fillStyle = "rgba(243,230,207,0.72)";
   ctx.fillText(CONTACTO.whatsapp.display, cx, cy + alto * 0.175);
   ctx.font = `${alto * 0.038}px Helvetica, Arial, sans-serif`;
   ctx.fillText(SITIO.url.replace("https://", ""), cx, cy + alto * 0.24);

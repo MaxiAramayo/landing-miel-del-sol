@@ -35,7 +35,7 @@ export function Footer() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="text-sm text-crema/70 transition-colors hover:text-white"
+                    className="text-sm text-crema/70 transition-colors hover:text-crema-suave"
                   >
                     {item.etiqueta}
                   </a>
@@ -54,7 +54,7 @@ export function Footer() {
                   href={`https://wa.me/${CONTACTO.whatsapp.numero}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-white"
+                  className="transition-colors hover:text-crema-suave"
                 >
                   WhatsApp {CONTACTO.whatsapp.display}
                 </a>
@@ -64,7 +64,7 @@ export function Footer() {
                   href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-white"
+                  className="transition-colors hover:text-crema-suave"
                 >
                   @{CONTACTO.instagram}
                 </a>
@@ -72,7 +72,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${CONTACTO.email}`}
-                  className="transition-colors hover:text-white"
+                  className="transition-colors hover:text-crema-suave"
                 >
                   {CONTACTO.email}
                 </a>

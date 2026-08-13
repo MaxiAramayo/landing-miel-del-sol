@@ -16,7 +16,7 @@ const BASE =
 
 const VARIANTES: Record<Variante, string> = {
   oro: "border-oro bg-oro text-noche hover:border-oro-claro hover:bg-oro-claro",
-  whatsapp: "border-whatsapp bg-whatsapp text-white hover:border-whatsapp-hondo hover:bg-whatsapp-hondo",
+  whatsapp: "border-whatsapp bg-whatsapp text-crema-suave hover:border-whatsapp-hondo hover:bg-whatsapp-hondo",
   contorno: "border-cacao/35 text-cacao hover:border-cacao hover:bg-cacao hover:text-crema",
   "contorno-claro": "border-crema/45 text-crema hover:border-crema hover:bg-crema hover:text-monte",
   sutil: "border-cacao/10 bg-cacao/8 text-cacao hover:bg-cacao/14",
