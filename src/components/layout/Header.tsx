@@ -40,13 +40,10 @@ export function Header() {
       <div className="contenedor flex h-20 items-center justify-between gap-4 py-3">
         <a
           href="#inicio"
-          className="flex items-center gap-2.5 text-oro"
+          className="flex h-14 w-[4.5rem] shrink-0 items-center justify-center sm:w-20"
           aria-label="Miel del Sol, ir al inicio"
         >
-          <Logo className="w-8 shrink-0" titulo="" />
-          <span className="font-display text-lg font-medium leading-none text-crema">
-            Miel del Sol
-          </span>
+          <Logo className="h-full w-auto brightness-0 invert" priority />
         </a>
 
         <nav aria-label="Principal" className="hidden lg:block">

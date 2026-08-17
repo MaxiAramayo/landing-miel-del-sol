@@ -1,5 +1,5 @@
 import { CONTACTO, INSTAGRAM_URL, NAVEGACION, SITIO } from "@/data/site";
-import { Logo } from "@/components/ui/Logo";
+import { LogoCompleto } from "@/components/ui/Logo";
 
 export function Footer() {
   const anio = new Date().getFullYear();
@@ -9,16 +9,8 @@ export function Footer() {
       <div className="contenedor py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 text-crema">
-              <Logo className="w-12 shrink-0" titulo="" />
-              <div>
-                <p className="font-display text-xl font-medium leading-none text-crema">
-                  Miel del Sol
-                </p>
-                <p className="mt-1.5 text-[0.62rem] uppercase tracking-[0.34em] text-cielo">
-                  {SITIO.lema}
-                </p>
-              </div>
+            <div className="w-44">
+              <LogoCompleto className="h-auto w-full brightness-0 invert" />
             </div>
             <p className="mt-5 max-w-sm text-sm text-crema/65">
               Miel pura de abeja de las floraciones del monte santiagueño.

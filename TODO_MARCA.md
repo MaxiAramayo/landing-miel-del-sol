@@ -12,6 +12,7 @@ completando después.
 - **WhatsApp**: `(3854) 43-6338` → en el código va como `5493854436338`.
   Los botones de toda la web ya apuntan ahí.
 - **Instagram**: `@mieldelsol`.
+- **Logo oficial**: cargado en SVG para cabecera, pie, manifest y datos estructurados.
 
 ---
 
@@ -42,21 +43,6 @@ del footer en lugar de mostrar una dirección que rebota.
 ---
 
 ## 🟡 Importante
-
-### 4. El logo
-
-📄 `src/components/ui/Logo.tsx`
-
-Ahora mismo el logo es una **reconstrucción en SVG** que hice mirando el tuyo:
-misma composición (sol, abeja, laureles), pero la tipografía manuscrita de "Miel
-del Sol" no se puede reproducir sin el archivo de fuente.
-
-Para poner el verdadero: dejá el archivo en `public/brand/logo.svg` y en el
-header (`src/components/layout/Header.tsx`) y el hero
-(`src/components/sections/Hero.tsx`) reemplazá `<Logo />` por un
-`<Image src="/brand/logo.svg" … />`. Sólo esos dos lugares y el footer lo usan.
-
-**Preferible SVG antes que PNG**: escala sin pixelarse y pesa mucho menos.
 
 ### 5. Las fotos
 

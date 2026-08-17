@@ -25,18 +25,25 @@ const bitter = Bitter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITIO.url),
   title: {
-    default: `${SITIO.nombre} · Miel pura de abeja en ${SITIO.localidad}, ${SITIO.provincia}`,
+    default: `Miel en ${SITIO.localidad} | Miel pura del monte | ${SITIO.nombre}`,
     template: `%s · ${SITIO.nombre}`,
   },
-  description: SITIO.descripcion,
+  description:
+    `Comprá miel pura en ${SITIO.localidad}, ${SITIO.provincia}: miel de algarrobo, mistol, tusca, chañar y del monte. Pedidos por WhatsApp.`,
   applicationName: SITIO.nombre,
   referrer: "origin-when-cross-origin",
   keywords: [
-    "miel",
-    `miel ${SITIO.localidad}`,
-    `miel ${SITIO.provincia}`,
+    `miel en ${SITIO.localidad}`,
+    `miel de ${SITIO.localidad}`,
+    `comprar miel en ${SITIO.localidad}`,
+    `miel pura ${SITIO.localidad}`,
+    `venta de miel ${SITIO.provincia}`,
+    `productores de miel ${SITIO.localidad}`,
     "miel de algarrobo",
     "miel de mistol",
+    "miel de tusca",
+    "miel de chañar",
+    "miel del monte santiagueño",
     "miel pura de abeja",
     "propóleo",
     "polen de abeja",
@@ -53,8 +60,8 @@ export const metadata: Metadata = {
     locale: "es_AR",
     url: SITIO.url,
     siteName: SITIO.nombre,
-    title: `${SITIO.nombre} · ${SITIO.lema}`,
-    description: SITIO.descripcion,
+    title: `Miel en ${SITIO.localidad} | Miel pura del monte | ${SITIO.nombre}`,
+    description: `Miel pura de abeja producida en ${SITIO.localidad}, ${SITIO.provincia}. Conocé las floraciones y pedí por WhatsApp.`,
     images: [
       {
         url: "/opengraph-image",
@@ -66,8 +73,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITIO.nombre} · ${SITIO.lema}`,
-    description: SITIO.descripcion,
+    title: `Miel en ${SITIO.localidad} | Miel pura del monte | ${SITIO.nombre}`,
+    description: `Miel pura de abeja producida en ${SITIO.localidad}, ${SITIO.provincia}. Pedidos por WhatsApp.`,
     images: ["/opengraph-image"],
   },
   robots: {

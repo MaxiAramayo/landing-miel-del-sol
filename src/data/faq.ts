@@ -10,6 +10,11 @@ import type { PreguntaFrecuente } from "@/lib/tipos";
  */
 export const FAQ: readonly PreguntaFrecuente[] = [
   {
+    pregunta: "¿Dónde puedo comprar miel en Frías?",
+    respuesta:
+      "Podés comprar nuestra miel directamente por WhatsApp. Preparamos pedidos minoristas y mayoristas y hacemos entregas en Frías y alrededores. Escribinos para consultar las floraciones disponibles, presentaciones y precios antes de confirmar.",
+  },
+  {
     pregunta: "Se me cristalizó la miel, ¿se echó a perder?",
     respuesta:
       "No, todo lo contrario: que cristalice es señal de que la miel es pura y no fue sobrecalentada. Todas las mieles cristalizan tarde o temprano, unas más rápido que otras según la floración. Si la querés líquida de nuevo, poné el frasco a baño maría con agua tibia, nunca hirviendo, y revolvé de a poco. Evitá el microondas.",

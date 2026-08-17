@@ -1,17 +1,23 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { SITIO } from "@/data/site";
 
-export const alt = `${SITIO.nombre} · ${SITIO.bajada}`;
+export const alt = `Logo oficial de ${SITIO.nombre} · ${SITIO.bajada}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 /**
- * Imagen para WhatsApp, Instagram y redes.
- *
- * Se genera con `next/og`, que corre en el runtime Edge y no admite Tailwind ni
- * fuentes externas sin cargarlas a mano: por eso los estilos van inline y la
- * tipografía es la del sistema. Se recalcula en el build, no en cada visita.
+ * El SVG se carga una sola vez al construir la aplicación y se incrusta en la
+ * imagen. Así WhatsApp y las redes reciben un PNG ampliamente compatible sin
+ * depender de que el dominio público esté disponible durante el build.
  */
+const logoOficial = await readFile(
+  join(process.cwd(), "public/brand/logo-miel-del-sol-compartir.svg"),
+);
+const logoOficialDataUrl = `data:image/svg+xml;base64,${logoOficial.toString("base64")}`;
+
+/** Imagen social para WhatsApp, Facebook, Instagram, LinkedIn y X. */
 export default function Imagen() {
   return new ImageResponse(
     (
@@ -20,19 +26,14 @@ export default function Imagen() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#1c150e",
+          backgroundColor: "#f8e9ce",
           backgroundImage:
-            "radial-gradient(circle at 50% 8%, rgba(200,157,42,0.22), transparent 58%)",
-          color: "#fef7e9",
-          fontFamily: "Georgia, serif",
+            "radial-gradient(circle at 50% 42%, rgba(216,153,55,0.18), transparent 58%)",
           position: "relative",
         }}
       >
-        {/* Satori colapsa los elementos sin hijos, así que el marco necesita
-            medidas explícitas en vez de `inset`. */}
         <div
           style={{
             position: "absolute",
@@ -40,62 +41,34 @@ export default function Imagen() {
             left: 28,
             width: size.width - 56,
             height: size.height - 56,
-            border: "2px solid rgba(200,157,42,0.55)",
-            borderRadius: 12,
+            border: "2px solid rgba(60,36,21,0.2)",
             display: "flex",
           }}
         />
 
-        <div style={{ display: "flex", fontSize: 74, color: "#c89d2a" }}>☀</div>
-
-        <div
-          style={{
-            marginTop: 6,
-            fontSize: 20,
-            letterSpacing: 14,
-            color: "#c89d2a",
-            display: "flex",
-          }}
-        >
-          MIEL PURA DE ABEJA
-        </div>
-
-        <div
-          style={{
-            marginTop: 22,
-            fontSize: 104,
-            fontStyle: "italic",
-            fontWeight: 700,
-            color: "#c89d2a",
-            display: "flex",
-          }}
-        >
-          Miel del Sol
-        </div>
-
-        <div style={{ marginTop: 10, fontSize: 46, display: "flex" }}>{SITIO.lema}</div>
-
-        <div
-          style={{
-            marginTop: 30,
-            width: 320,
-            height: 2,
-            backgroundColor: "rgba(200,157,42,0.6)",
-            display: "flex",
-          }}
+        {/* ImageResponse renderiza imágenes anidadas con <img>, no con next/image. */}
+        <img
+          src={logoOficialDataUrl}
+          alt={alt}
+          width={490}
+          height={444}
+          style={{ objectFit: "contain" }}
         />
 
         <div
           style={{
-            marginTop: 26,
-            fontSize: 28,
-            letterSpacing: 4,
-            color: "rgba(254,247,233,0.72)",
+            position: "absolute",
+            bottom: 42,
+            display: "flex",
+            color: "#3c2415",
             fontFamily: "system-ui, sans-serif",
-            display: "flex",
+            fontSize: 22,
+            fontWeight: 600,
+            letterSpacing: 5,
+            textTransform: "uppercase",
           }}
         >
-          {SITIO.localidad.toUpperCase()} · {SITIO.provincia.toUpperCase()}
+          {SITIO.localidad} · {SITIO.provincia}
         </div>
       </div>
     ),

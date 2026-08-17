@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
       images: [
+        `${SITIO.url}/brand/logo-miel-del-sol.svg`,
         `${SITIO.url}/fotos/hero-apiario.jpg`,
         ...PRODUCTOS.map((producto) => `${SITIO.url}${producto.foto}`),
         ...GALERIA.map((foto) => `${SITIO.url}${foto.src}`),

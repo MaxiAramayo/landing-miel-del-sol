@@ -9,16 +9,16 @@ export function Hero() {
         <div className="relative z-10 flex items-end px-5 pb-12 pt-32 sm:px-10 sm:pb-16 lg:px-[max(3.5rem,calc((100vw-88rem)/2+3.5rem))] lg:pb-20 lg:pt-36">
           <div className="max-w-2xl">
             <p className="etiqueta-cosecha text-oro">
-              Producción familiar · {SITIO.localidad}
+              Miel de {SITIO.localidad} · Producción familiar
             </p>
 
             <h1 className="mt-6 text-[clamp(3.1rem,6.7vw,5.8rem)] font-medium leading-[0.91]">
-              De estas flores sale nuestra miel.
+              Miel pura del monte santiagueño.
             </h1>
 
             <p className="mt-7 max-w-xl text-fluid-lg leading-relaxed text-crema/78">
-              Cosechamos algarrobo, mistol, tusca y chañar en el monte santiagueño.
-              Extraemos en frío y envasamos cada lote en casa.
+              Cosechamos miel de algarrobo, mistol, tusca y chañar en {SITIO.localidad}.
+              Extraemos en frío, envasamos cada lote en casa y recibimos pedidos por WhatsApp.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">

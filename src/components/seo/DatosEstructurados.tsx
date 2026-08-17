@@ -15,7 +15,14 @@ import { formatearPresentacion } from "@/lib/format";
  * falso en un formato que Google lee como verdad.
  */
 export function DatosEstructurados() {
-  const grafo = [sitioWeb(), negocio(), ...PRODUCTOS.map(producto), preguntas()];
+  const grafo = [
+    sitioWeb(),
+    paginaInicio(),
+    negocio(),
+    catalogo(),
+    ...PRODUCTOS.map(producto),
+    preguntas(),
+  ];
 
   return (
     <script
@@ -44,9 +51,27 @@ function sitioWeb() {
   };
 }
 
+function paginaInicio() {
+  return {
+    "@type": ["WebPage", "CollectionPage"],
+    "@id": `${SITIO.url}/#pagina-inicio`,
+    url: SITIO.url,
+    name: `Miel en ${SITIO.localidad} | Miel pura del monte | ${SITIO.nombre}`,
+    description: SITIO.descripcion,
+    inLanguage: "es-AR",
+    isPartOf: { "@id": `${SITIO.url}/#sitio-web` },
+    about: { "@id": `${SITIO.url}/#negocio` },
+    mainEntity: { "@id": `${SITIO.url}/#catalogo` },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${SITIO.url}/fotos/apiario/apiario-propio.jpg`,
+    },
+  };
+}
+
 function negocio() {
   return {
-    "@type": ["LocalBusiness", "FoodEstablishment"],
+    "@type": "LocalBusiness",
     "@id": `${SITIO.url}/#negocio`,
     name: SITIO.nombre,
     alternateName: `${SITIO.nombre} · ${SITIO.lema}`,
@@ -54,8 +79,16 @@ function negocio() {
     url: SITIO.url,
     telephone: `+${CONTACTO.whatsapp.numero}`,
     email: CONTACTO.email,
-    image: `${SITIO.url}/opengraph-image`,
-    logo: `${SITIO.url}/brand/miel-del-sol.png`,
+    image: [
+      `${SITIO.url}/fotos/apiario/apiario-propio.jpg`,
+      `${SITIO.url}/opengraph-image`,
+    ],
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITIO.url}/brand/logo-miel-del-sol.svg`,
+      width: 371,
+      height: 308,
+    },
     address: {
       "@type": "PostalAddress",
       addressLocality: SITIO.localidad,
@@ -68,7 +101,16 @@ function negocio() {
       longitude: SITIO.coordenadas.lng,
     },
     sameAs: [INSTAGRAM_URL],
-    priceRange: "$$",
+    currenciesAccepted: "ARS",
+    paymentAccepted: ["Efectivo", "Transferencia bancaria"],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "09:00",
+        closes: "20:00",
+      },
+    ],
     areaServed: [
       { "@type": "City", name: SITIO.localidad },
       { "@type": "State", name: SITIO.provincia },
@@ -84,6 +126,20 @@ function negocio() {
   };
 }
 
+function catalogo() {
+  return {
+    "@type": "ItemList",
+    "@id": `${SITIO.url}/#catalogo`,
+    name: `Mieles y productos de la colmena de ${SITIO.nombre}`,
+    numberOfItems: PRODUCTOS.length,
+    itemListElement: PRODUCTOS.map((productoDelCatalogo, indice) => ({
+      "@type": "ListItem",
+      position: indice + 1,
+      item: { "@id": `${SITIO.url}/#producto-${productoDelCatalogo.id}` },
+    })),
+  };
+}
+
 function producto(p: (typeof PRODUCTOS)[number]) {
   return {
     "@type": "Product",
@@ -95,6 +151,16 @@ function producto(p: (typeof PRODUCTOS)[number]) {
     sku: p.id,
     category: p.categoria === "miel" ? "Miel" : "Derivados de la colmena",
     brand: { "@type": "Brand", name: SITIO.nombre },
+    mainEntityOfPage: { "@id": `${SITIO.url}/#pagina-inicio` },
+    ...(p.floracion
+      ? {
+          additionalProperty: {
+            "@type": "PropertyValue",
+            name: "Floración",
+            value: p.floracion,
+          },
+        }
+      : {}),
     ...(p.presentaciones.some((presentacion) => presentacion.precio !== null)
       ? {
           offers: p.presentaciones
@@ -113,6 +179,7 @@ function producto(p: (typeof PRODUCTOS)[number]) {
                   : p.disponibilidad === "por-temporada"
                     ? "https://schema.org/LimitedAvailability"
                     : "https://schema.org/InStock",
+              url: `${SITIO.url}/#productos`,
               seller: { "@id": `${SITIO.url}/#negocio` },
             })),
         }

@@ -11,9 +11,11 @@ import { Faq } from "@/components/sections/Faq";
 import { Contacto } from "@/components/sections/Contacto";
 
 export const metadata: Metadata = {
-  title: "Miel pura de abeja del monte santiagueño",
+  title: {
+    absolute: "Miel en Frías | Miel pura del monte | Miel del Sol",
+  },
   description:
-    "Comprá miel pura de abeja, miel de algarrobo, mistol, tusca y chañar, polen, propóleo y panal. Producción familiar de Frías, Santiago del Estero.",
+    "Comprá miel pura en Frías, Santiago del Estero: miel de algarrobo, mistol, tusca, chañar y del monte. Pedidos minoristas y mayoristas por WhatsApp.",
   alternates: { canonical: "/" },
 };
 
