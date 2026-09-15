@@ -46,7 +46,7 @@ export function Header() {
           <Logo className="h-full w-auto brightness-0 invert" priority />
         </a>
 
-        <nav aria-label="Principal" className="hidden lg:block">
+        <nav aria-label="Principal" className="hidden xl:block">
           <ul className="flex items-center gap-6">
             {NAVEGACION.map((item) => (
               <li key={item.href}>
@@ -92,7 +92,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMenuAbierto((v) => !v)}
-            className="flex size-11 items-center justify-center rounded-sm border border-crema/25 text-crema transition-colors hover:border-crema lg:hidden"
+            className="flex size-11 items-center justify-center rounded-sm border border-crema/25 text-crema transition-colors hover:border-crema xl:hidden"
             aria-expanded={menuAbierto}
             aria-controls="menu-movil"
             aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
@@ -112,7 +112,7 @@ export function Header() {
       <div
         id="menu-movil"
         hidden={!menuAbierto}
-        className="border-t border-crema/15 bg-monte/98 backdrop-blur-md lg:hidden"
+        className="border-t border-crema/15 bg-monte/98 backdrop-blur-md xl:hidden"
       >
         <nav aria-label="Principal móvil" className="contenedor py-3">
           <ul className="flex flex-col">

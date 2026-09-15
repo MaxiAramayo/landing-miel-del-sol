@@ -23,7 +23,7 @@ export type Presentacion = {
   /** Cantidad numérica; la etiqueta visible se deriva con `formatearPresentacion`. */
   cantidad: number;
   unidad: Unidad;
-  /** Precio en pesos argentinos. `null` = todavía sin definir, se muestra "Consultar". */
+  /** Precio minorista en pesos argentinos. `null` = se muestra "Consultar". */
   precio: number | null;
   /** Presentación preseleccionada en la card del producto. */
   destacada?: boolean;
@@ -39,6 +39,11 @@ export type Producto = {
   descripcion: string;
   presentaciones: Presentacion[];
   foto: string;
+  /** Toma complementaria que se ve al desplegar los detalles del producto. */
+  fotoSecundaria?: {
+    src: string;
+    alt: string;
+  };
   disponibilidad: Disponibilidad;
   /** Sólo para mieles monoflorales: enlaza con la ficha de floración. */
   floracion?: FloracionId;

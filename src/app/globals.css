@@ -18,16 +18,16 @@
   --color-cacao-suave: #7a5a1f;
   --color-cacao-tenue: #7a5a1f;
 
-  --color-oro: #c89d2a;
-  --color-oro-claro: #c89d2a;
+  --color-oro: #d7ad50;
+  --color-oro-claro: #e9c576;
   --color-oro-tenue: #7a5a1f;
   --color-oro-tinta: #7a5a1f;
 
   --color-ambar: #c89d2a;
   --color-ambar-hondo: #7a5a1f;
 
-  --color-monte: #1c150e;
-  --color-monte-claro: #2e2113;
+  --color-monte: #24372c;
+  --color-monte-claro: #354c3b;
   --color-cielo: #f3e6cf;
 
   --color-whatsapp: #7a5a1f;
@@ -94,6 +94,8 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  button:not(:disabled), summary { cursor: pointer; }
+
   :focus-visible {
     outline: 3px solid var(--color-oro);
     outline-offset: 4px;
@@ -118,6 +120,49 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* Movimiento editorial: texto siempre legible, compra siempre inmóvil. */
+.hero-foto::before {
+  content: "";
+  position: absolute;
+  inset: -12px 14px 12px -14px;
+  border: 1px solid color-mix(in srgb, var(--color-oro) 45%, transparent);
+  border-radius: 45% 45% 2px 2px;
+  pointer-events: none;
+}
+
+.foto-editorial { border-radius: 2px; }
+.foto-editorial::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 32px;
+  height: 32px;
+  border-right: 1px solid var(--color-oro);
+  border-bottom: 1px solid var(--color-oro);
+  pointer-events: none;
+}
+@media (width < 40rem) {
+  body { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+}
+
+.paso-proceso { border-left: 1px solid rgb(243 230 207 / 0.22); }
+.capitulo-imagen { opacity: 0; transition: opacity 300ms ease-out; }
+.capitulo-imagen[data-capitulo-imagen="0"] { opacity: 1; }
+#proceso:has([data-capitulo="1"].paso-activo) [data-capitulo-imagen="1"],
+#proceso:has([data-capitulo="2"].paso-activo) [data-capitulo-imagen="2"] { opacity: 1; }
+.paso-proceso .numero-paso { transition: background-color 150ms, color 150ms; }
+.paso-proceso.paso-activo .numero-paso { background: var(--color-oro); color: var(--color-noche); }
+.producto-card { transition: border-color 150ms, box-shadow 150ms; }
+.producto-card:focus-within { border-color: var(--color-oro-tinta); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .producto-card:hover { border-color: var(--color-oro-tinta); box-shadow: var(--shadow-panal-alto); }
+  .producto-card:hover .producto-foto { transform: scale(1.045) rotate(-1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .producto-foto { transform: none !important; }
 }
 
 @utility contenedor {
@@ -189,7 +234,7 @@
 
 /*
  * La firma animada es deliberadamente escasa: dos abejas en desktop y una en
- * mobile. Sólo se animan transform y opacity para no forzar relayouts.
+ * mobile. Las trayectorias y el aleteo sólo animan transform y opacity.
  */
 .abejas-ambiente {
   position: fixed;
@@ -218,14 +263,14 @@
 .abeja-ambiental-una {
   top: 18vh;
   left: -4rem;
-  animation: vuelo-abeja-uno 34s var(--ease-suave) 3s infinite;
+  animation: vuelo-abeja-uno 26s cubic-bezier(0.42, 0, 0.58, 1) 1.5s infinite;
 }
 
 .abeja-ambiental-dos {
   right: -4rem;
   bottom: 22vh;
   width: 1.85rem;
-  animation: vuelo-abeja-dos 41s var(--ease-suave) 14s infinite;
+  animation: vuelo-abeja-dos 31s cubic-bezier(0.42, 0, 0.58, 1) 9s infinite;
 }
 
 /* Cambia la dirección sin dar vuelta el cuerpo: las alas siguen arriba. */
@@ -233,60 +278,90 @@
   transform: scaleX(-1);
 }
 
+.ala-abeja {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.ala-abeja-izquierda {
+  animation: aleteo-izquierdo 170ms ease-in-out infinite alternate;
+}
+
+.ala-abeja-derecha {
+  animation: aleteo-derecho 170ms ease-in-out 40ms infinite alternate;
+}
+
+@keyframes aleteo-izquierdo {
+  from { transform: rotate(-31deg) scaleY(0.62); }
+  to { transform: rotate(-11deg) scaleY(1); }
+}
+
+@keyframes aleteo-derecho {
+  from { transform: rotate(31deg) scaleY(0.62); }
+  to { transform: rotate(11deg) scaleY(1); }
+}
+
 @keyframes vuelo-abeja-uno {
   0%,
-  7% {
+  5% {
     transform: translate3d(0, 0, 0) rotate(-8deg);
     opacity: 0;
   }
-  12% {
+  10% {
     opacity: 0.78;
   }
-  28% {
-    transform: translate3d(30vw, 11vh, 0) rotate(9deg);
+  24% {
+    transform: translate3d(22vw, -4vh, 0) rotate(-12deg);
   }
-  47% {
-    transform: translate3d(53vw, -5vh, 0) rotate(-10deg);
+  41% {
+    transform: translate3d(43vw, 8vh, 0) rotate(8deg);
   }
-  67% {
-    transform: translate3d(75vw, 14vh, 0) rotate(8deg);
+  58% {
+    transform: translate3d(59vw, -7vh, 0) rotate(-8deg);
   }
-  88% {
-    transform: translate3d(calc(100vw + 7rem), 3vh, 0) rotate(-4deg);
+  76% {
+    transform: translate3d(79vw, 6vh, 0) rotate(10deg);
+  }
+  90% {
+    transform: translate3d(calc(100vw + 7rem), -2vh, 0) rotate(-5deg);
     opacity: 0.72;
   }
-  94%,
+  95%,
   100% {
-    transform: translate3d(calc(100vw + 7rem), 3vh, 0) rotate(-4deg);
+    transform: translate3d(calc(100vw + 7rem), -2vh, 0) rotate(-5deg);
     opacity: 0;
   }
 }
 
 @keyframes vuelo-abeja-dos {
   0%,
-  8% {
+  6% {
     transform: translate3d(0, 0, 0) rotate(8deg);
     opacity: 0;
   }
-  13% {
+  11% {
     opacity: 0.62;
   }
-  31% {
-    transform: translate3d(-28vw, -9vh, 0) rotate(-7deg);
+  27% {
+    transform: translate3d(-22vw, 6vh, 0) rotate(-9deg);
   }
-  52% {
-    transform: translate3d(-55vw, 7vh, 0) rotate(10deg);
+  44% {
+    transform: translate3d(-46vw, -8vh, 0) rotate(7deg);
   }
-  73% {
-    transform: translate3d(-78vw, -13vh, 0) rotate(-6deg);
+  62% {
+    transform: translate3d(-62vw, 4vh, 0) rotate(-10deg);
   }
-  89% {
-    transform: translate3d(calc(-100vw - 7rem), -3vh, 0) rotate(4deg);
+  80% {
+    transform: translate3d(-82vw, -6vh, 0) rotate(8deg);
+  }
+  92% {
+    transform: translate3d(calc(-100vw - 7rem), 2vh, 0) rotate(-4deg);
     opacity: 0.58;
   }
-  95%,
+  96%,
   100% {
-    transform: translate3d(calc(-100vw - 7rem), -3vh, 0) rotate(4deg);
+    transform: translate3d(calc(-100vw - 7rem), 2vh, 0) rotate(-4deg);
     opacity: 0;
   }
 }
@@ -297,9 +372,9 @@
   }
 
   .abeja-ambiental-una {
-    top: 46vh;
+    top: 38vh;
     width: 1.85rem;
-    animation-duration: 38s;
+    animation-duration: 29s;
   }
 
   .abeja-ambiental-dos {
@@ -310,5 +385,9 @@
 @media (prefers-reduced-motion: reduce) {
   .abejas-ambiente {
     display: none;
+  }
+
+  .ala-abeja {
+    animation: none;
   }
 }

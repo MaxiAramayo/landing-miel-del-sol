@@ -27,6 +27,7 @@ export function CartSheet() {
   // navegando por teclado seguiría tabulando por la página de atrás.
   useEffect(() => {
     if (!panelAbierto) return;
+    const focoAnterior = document.activeElement;
     botonCerrarRef.current?.focus();
 
     const alTeclear = (e: KeyboardEvent) => {
@@ -56,10 +57,14 @@ export function CartSheet() {
     };
 
     window.addEventListener("keydown", alTeclear);
-    return () => window.removeEventListener("keydown", alTeclear);
+    return () => {
+      window.removeEventListener("keydown", alTeclear);
+      if (focoAnterior instanceof HTMLElement) focoAnterior.focus({ preventScroll: true });
+    };
   }, [panelAbierto, cerrarPanel]);
 
   const vacio = estado.items.length === 0;
+  const esMayorista = estado.modo === "mayorista";
 
   return (
     // `overflow-hidden` es necesario, no cosmético: con el panel cerrado, el
@@ -72,6 +77,7 @@ export function CartSheet() {
         panelAbierto ? "" : "pointer-events-none"
       }`}
       aria-hidden={!panelAbierto}
+      inert={!panelAbierto}
     >
       <div
         onClick={cerrarPanel}
@@ -116,7 +122,7 @@ export function CartSheet() {
 
         <div className="border-b border-cacao/12 px-5 py-3">
           <div
-            role="radiogroup"
+            role="group"
             aria-label="Tipo de compra"
             className="flex border border-cacao/20 p-1"
           >
@@ -124,10 +130,9 @@ export function CartSheet() {
               <button
                 key={modo}
                 type="button"
-                role="radio"
-                aria-checked={estado.modo === modo}
+                aria-pressed={estado.modo === modo}
                 onClick={() => cambiarModo(modo)}
-                className={`min-h-10 flex-1 rounded-sm text-xs font-bold uppercase tracking-[0.06em] transition-colors ${
+                className={`min-h-11 flex-1 rounded-sm text-xs font-bold uppercase tracking-[0.06em] transition-colors ${
                   estado.modo === modo
                     ? "bg-crema text-cacao shadow-panal"
                     : "text-cacao-tenue hover:text-cacao"
@@ -146,7 +151,7 @@ export function CartSheet() {
             <p className="text-sm text-cacao-tenue">
               Sumá productos y te armamos el mensaje de WhatsApp listo para enviar.
             </p>
-            <Boton variante="sutil" tamano="sm" onClick={cerrarPanel} className="mt-2">
+            <Boton as="a" href="#productos" variante="sutil" tamano="sm" onClick={cerrarPanel} className="mt-2">
               Ver productos
             </Boton>
           </div>
@@ -158,7 +163,9 @@ export function CartSheet() {
                   <p className="font-medium leading-snug">{item.nombre}</p>
                   <p className="text-xs text-cacao-tenue">{item.presentacion}</p>
                   <p className="mt-1 text-sm font-semibold text-oro-tinta">
-                    {item.precio === null
+                    {esMayorista
+                      ? "Precio mayorista a confirmar"
+                      : item.precio === null
                       ? "A confirmar"
                       : formatearPrecio(item.precio * item.cantidad)}
                   </p>
@@ -202,17 +209,24 @@ export function CartSheet() {
         <footer className="border-t border-cacao/12 px-5 py-4">
           {!vacio && (
             <>
-              <div className="flex items-baseline justify-between">
+              <div className="flex items-baseline justify-between gap-4">
                 <span className="text-sm text-cacao-suave">
-                  {totales.lineasSinPrecio === totales.lineas ? "Total" : "Subtotal"}
+                  {esMayorista ? "Precio mayorista" : totales.lineasSinPrecio === totales.lineas ? "Total" : "Subtotal"}
                 </span>
-                <span className="font-display text-xl font-medium">
-                  {totales.lineasSinPrecio === totales.lineas
+                <span className="text-right font-display text-xl font-medium">
+                  {esMayorista
                     ? "A confirmar"
-                    : formatearPrecioOpcional(totales.totalConocido)}
+                    : totales.lineasSinPrecio === totales.lineas
+                      ? "A confirmar"
+                      : formatearPrecioOpcional(totales.totalConocido)}
                 </span>
               </div>
-              {totales.lineasSinPrecio > 0 && totales.lineasSinPrecio < totales.lineas && (
+              {esMayorista && (
+                <p className="mt-1 text-xs text-cacao-tenue">
+                  Te confirmamos el precio mayorista y la disponibilidad por WhatsApp.
+                </p>
+              )}
+              {!esMayorista && totales.lineasSinPrecio > 0 && totales.lineasSinPrecio < totales.lineas && (
                 <p className="mt-1 text-xs text-cacao-tenue">
                   {totales.lineasSinPrecio}{" "}
                   {pluralizar(totales.lineasSinPrecio, "producto", "productos")} sin precio
@@ -284,7 +298,7 @@ function BotonCantidad({
       onClick={onClick}
       disabled={disabled}
       aria-label={etiqueta}
-      className="flex size-9 items-center justify-center rounded-sm text-lg leading-none transition-colors hover:bg-cacao/8 disabled:opacity-35"
+      className="flex size-11 items-center justify-center rounded-sm text-lg leading-none transition-colors hover:bg-cacao/8 disabled:opacity-35"
     >
       {children}
     </button>
@@ -302,7 +316,7 @@ export function BarraPedidoMovil() {
   if (totales.unidades === 0 || panelAbierto) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-crema/20 bg-monte/97 px-4 py-3 backdrop-blur-md sm:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-crema/20 bg-monte/97 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:hidden">
       <button
         type="button"
         onClick={abrirPanel}

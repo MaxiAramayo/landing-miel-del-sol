@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { GALERIA } from "@/data/galeria";
 import { EncabezadoSeccion, Section } from "@/components/ui/Section";
@@ -11,8 +11,12 @@ const PROPORCIONES = {
   horizontal: "aspect-4/3",
 } as const;
 
+
 export function Galeria() {
   const [abierta, setAbierta] = useState<number | null>(null);
+  const [verTodas, setVerTodas] = useState(false);
+  const dialogo = useRef<HTMLDivElement>(null);
+  const estaAbierta = abierta !== null;
 
   const cerrar = useCallback(() => setAbierta(null), []);
 
@@ -25,12 +29,23 @@ export function Galeria() {
   }, []);
 
   useEffect(() => {
-    if (abierta === null) return;
+    if (!estaAbierta) return;
+
+    const focoAnterior = document.activeElement;
+    dialogo.current?.querySelector<HTMLButtonElement>('button[aria-label="Cerrar la galería"]')?.focus();
 
     const alTeclear = (e: KeyboardEvent) => {
       if (e.key === "Escape") cerrar();
       if (e.key === "ArrowRight") mover(1);
       if (e.key === "ArrowLeft") mover(-1);
+      if (e.key === "Tab") {
+        const botones = dialogo.current?.querySelectorAll<HTMLButtonElement>("button");
+        if (!botones?.length) return;
+        const primero = botones[0];
+        const ultimo = botones[botones.length - 1];
+        if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+        if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+      }
     };
 
     const previo = document.body.style.overflow;
@@ -40,8 +55,9 @@ export function Galeria() {
     return () => {
       document.body.style.overflow = previo;
       window.removeEventListener("keydown", alTeclear);
+      if (focoAnterior instanceof HTMLElement) focoAnterior.focus({ preventScroll: true });
     };
-  }, [abierta, cerrar, mover]);
+  }, [estaAbierta, cerrar, mover]);
 
   const foto = abierta === null ? null : GALERIA[abierta];
 
@@ -50,34 +66,41 @@ export function Galeria() {
       <EncabezadoSeccion
         ojo="El apiario"
         titulo="Así se ve la temporada"
-        bajada="Fotos del campo, de las colmenas y del trabajo de cada cosecha."
+        bajada="Nuestra gente, el monte y la cosecha. Un recorrido por el lugar donde empieza cada frasco."
       />
 
-      <div className="mt-12 columns-2 gap-2 md:columns-3 lg:columns-4 [&>*]:mb-2">
-        {GALERIA.map((item, i) => (
+      <p className="mt-6 text-xs text-cacao-suave">Fotos de nuestro apiario · Tocá una imagen para verla completa</p>
+      <div className={verTodas ? "mt-5 columns-2 gap-5 md:columns-3 [&>*]:mb-6" : "mt-5 grid grid-cols-2 items-start gap-5 md:grid-cols-3 md:gap-7"}>
+        {(verTodas ? GALERIA : GALERIA.slice(0, 6)).map((item, i) => (
           <button
             key={item.src}
             type="button"
             onClick={() => setAbierta(i)}
-            className="group relative block w-full overflow-hidden border border-cacao/10"
+            className={`group relative block w-full break-inside-avoid text-left ${!verTodas && i === 0 ? "col-span-full" : ""}`}
             aria-label={`Ampliar foto: ${item.alt}`}
           >
-            <div className={`relative w-full ${PROPORCIONES[item.ratio]}`}>
+            <div className={`relative w-full overflow-hidden bg-cacao/5 ${!verTodas && i === 0 ? "aspect-[3/2] md:aspect-[2/1]" : PROPORCIONES[item.ratio]}`}>
               <Image
                 src={item.src}
                 alt={item.alt}
                 fill
-                sizes="(max-width: 1024px) 46vw, 30vw"
-                className="object-cover transition-transform duration-700 ease-suave group-hover:scale-[1.025]"
+                sizes={!verTodas && i === 0 ? "92vw" : "(max-width: 767px) 44vw, 30vw"}
+                className={`object-cover transition-transform duration-300 ease-suave group-hover:scale-[1.025] motion-reduce:transform-none ${!verTodas && i === 0 ? "object-top" : ""}`}
               />
             </div>
-            <span className="absolute inset-0 bg-noche/0 transition-colors duration-300 group-hover:bg-noche/25" />
+            <span className={`mt-3 flex items-start justify-between gap-3 border-t border-cacao/20 pt-2 ${!verTodas ? "font-display text-base" : "text-xs leading-relaxed text-cacao-suave"}`}>{!verTodas ? item.titulo ?? item.alt : item.alt}<span aria-hidden="true" className="font-sans text-sm text-cacao-suave">↗</span></span>
           </button>
         ))}
       </div>
 
+      <button type="button" aria-expanded={verTodas} onClick={() => setVerTodas(!verTodas)}
+        className="mt-8 min-h-11 rounded-sm border border-cacao/35 px-6 py-3 text-sm font-semibold transition-colors hover:bg-cacao hover:text-crema">
+        {verTodas ? "Mostrar menos fotos" : `Explorar las ${GALERIA.length} fotos del apiario`} <span aria-hidden="true">{verTodas ? "−" : "+"}</span>
+      </button>
+
       {foto && (
         <div
+          ref={dialogo}
           role="dialog"
           aria-modal="true"
           aria-label={foto.alt}

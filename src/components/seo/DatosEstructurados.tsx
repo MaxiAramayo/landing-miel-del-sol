@@ -1,4 +1,4 @@
-import { CONTACTO, INSTAGRAM_URL, SITIO } from "@/data/site";
+import { CONTACTO, INSTAGRAM_URL, POLINIZACION, SITIO, VENTA } from "@/data/site";
 import { PRODUCTOS } from "@/data/products";
 import { FAQ } from "@/data/faq";
 import { formatearPresentacion } from "@/lib/format";
@@ -7,12 +7,12 @@ import { formatearPresentacion } from "@/lib/format";
  * JSON-LD para Google.
  *
  * `LocalBusiness` ayuda a los buscadores a interpretar el negocio en búsquedas
- * locales tipo "miel en Frías". `Product` describe el catálogo y `FAQPage`
- * hace explícitas las preguntas frecuentes.
+ * locales tipo "miel en Frías". `Product` describe el catálogo, `Service` el
+ * servicio de polinización y `FAQPage` hace explícitas las preguntas
+ * frecuentes.
  *
- * Nota sobre precios: mientras el catálogo no tenga importes, los productos no
- * publican una oferta estructurada. Publicar `price: 0` sería declarar un dato
- * falso en un formato que Google lee como verdad.
+ * Los productos con precio minorista publicado incluyen su oferta estructurada.
+ * Los que todavía se coordinan por WhatsApp no declaran un importe inventado.
  */
 export function DatosEstructurados() {
   const grafo = [
@@ -21,6 +21,7 @@ export function DatosEstructurados() {
     negocio(),
     catalogo(),
     ...PRODUCTOS.map(producto),
+    servicioPolinizacion(),
     preguntas(),
   ];
 
@@ -101,8 +102,9 @@ function negocio() {
       longitude: SITIO.coordenadas.lng,
     },
     sameAs: [INSTAGRAM_URL],
+    makesOffer: { "@id": `${SITIO.url}/#servicio-polinizacion` },
     currenciesAccepted: "ARS",
-    paymentAccepted: ["Efectivo", "Transferencia bancaria"],
+    paymentAccepted: VENTA.pagos,
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -184,6 +186,33 @@ function producto(p: (typeof PRODUCTOS)[number]) {
             })),
         }
       : {}),
+  };
+}
+
+/**
+ * Servicio de polinización.
+ *
+ * Sin `offers`: no hay precio definido y declarar uno falso en un formato que
+ * Google lee como verdad es peor que no declarar nada. `areaServed` se queda
+ * en la provincia porque es lo único confirmado.
+ */
+function servicioPolinizacion() {
+  return {
+    "@type": "Service",
+    "@id": `${SITIO.url}/#servicio-polinizacion`,
+    name: "Servicio de polinización con colmenas",
+    serviceType: "Polinización de cultivos",
+    description:
+      "Traslado de colmenas a campos en floración para el servicio de polinización. " +
+      POLINIZACION.puntos.join(" "),
+    provider: { "@id": `${SITIO.url}/#negocio` },
+    areaServed: [
+      { "@type": "State", name: SITIO.provincia },
+      { "@type": "Country", name: SITIO.pais },
+    ],
+    url: `${SITIO.url}/#polinizacion`,
+    image: `${SITIO.url}/fotos/polinizacion/colmenas-en-el-lote.jpg`,
+    mainEntityOfPage: { "@id": `${SITIO.url}/#pagina-inicio` },
   };
 }
 

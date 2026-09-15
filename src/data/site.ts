@@ -13,8 +13,9 @@ export const SITIO = {
   bajada: "Miel pura de abeja del monte santiagueño",
   descripcion:
     "Miel del Sol es un emprendimiento apícola familiar de Frías, Santiago del Estero. " +
-    "Producimos miel pura de abeja de las floraciones del monte —algarrobo, mistol, tusca y chañar— " +
-    "y derivados de la colmena: polen, propóleo, miel en panal y mieles con frutos secos.",
+    "Producimos miel multifloral del monte santiagueño " +
+    "y productos de la colmena: polen, propóleo, cera y miel en panal. " +
+    "También damos servicio de polinización con traslado de colmenas a campos en floración.",
 
   localidad: "Frías",
   provincia: "Santiago del Estero",
@@ -48,6 +49,12 @@ export const CONTACTO = {
 
 export const INSTAGRAM_URL = `https://instagram.com/${CONTACTO.instagram}`;
 
+/** Información comercial visible al armar un pedido. */
+export const VENTA = {
+  pagos: ["Efectivo", "Transferencia", "Mercado Pago", "Débito y crédito"],
+  entregas: ["Delivery en Frías", "Envíos al resto del país mediante couriers"],
+} as const;
+
 /** Condiciones de venta mayorista, usadas por el carrito y la sección Mayorista. */
 export const MAYORISTA = {
   /** Unidades mínimas para que un pedido cuente como mayorista. */
@@ -57,8 +64,27 @@ export const MAYORISTA = {
   condiciones: [
     "Pedido mínimo de 12 unidades, combinables entre productos.",
     "Etiquetado propio disponible desde 100 unidades.",
-    "Entrega sin cargo en Frías y alrededores; al resto del país, por transporte a coordinar.",
+    "Delivery en Frías; al resto del país, envíos mediante couriers a coordinar.",
     "Producto sujeto a disponibilidad de temporada.",
+  ],
+} as const;
+
+/**
+ * Servicio de polinización: traslado de colmenas a campos en floración.
+ *
+ * ⚠️ PENDIENTE — que el servicio existe lo confirmó Maxi; las condiciones
+ * comerciales no. Falta definir colmenas por hectárea, precio, qué cultivos
+ * toman y hasta dónde llegan. Los puntos de abajo son a propósito los únicos
+ * que valen para cualquier servicio de polinización: todo número se acuerda
+ * por WhatsApp, que es mejor que publicar una cifra inventada.
+ */
+export const POLINIZACION = {
+  /** Único cultivo del que hay fotos propias, así que es el único que se nombra. */
+  cultivoDocumentado: "colza",
+  puntos: [
+    "Llevamos las colmenas al lote y las retiramos cuando termina la floración.",
+    "La cantidad de colmenas se define según la superficie y el cultivo.",
+    "Las fechas se coordinan con anticipación: la ventana de floración no espera.",
   ],
 } as const;
 
@@ -70,14 +96,15 @@ export const SELLOS = [
   { titulo: "100% natural", detalle: "Sin aditivos ni agregados" },
   { titulo: "Cosecha propia", detalle: "De nuestras colmenas al frasco" },
   { titulo: "Del monte", detalle: "Floraciones nativas del Chaco seco" },
-  { titulo: "Trazable", detalle: "Lote y vencimiento en cada frasco" },
+  { titulo: "Entrega", detalle: "Delivery en Frías · couriers al país" },
 ] as const;
 
 export const NAVEGACION = [
+  { href: "#productos", etiqueta: "Productos" },
   { href: "#nosotros", etiqueta: "Nosotros" },
   { href: "#floraciones", etiqueta: "Floraciones" },
-  { href: "#productos", etiqueta: "Productos" },
   { href: "#proceso", etiqueta: "Proceso" },
   { href: "#mayorista", etiqueta: "Mayorista" },
+  { href: "#polinizacion", etiqueta: "Polinización" },
   { href: "#contacto", etiqueta: "Contacto" },
 ] as const;

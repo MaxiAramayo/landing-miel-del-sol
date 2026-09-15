@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Bitter, Public_Sans } from "next/font/google";
 import { SITIO } from "@/data/site";
-import { AbejasAmbiente } from "@/components/ambient/AbejasAmbiente";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { BarraPedidoMovil, CartSheet } from "@/components/cart/CartSheet";
 import { BotonWhatsApp } from "@/components/layout/BotonWhatsApp";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { DatosEstructurados } from "@/components/seo/DatosEstructurados";
+import { AbejasAmbiente } from "@/components/ambient/AbejasAmbiente";
 import "./globals.css";
 
 const publicSans = Public_Sans({
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: `%s · ${SITIO.nombre}`,
   },
   description:
-    `Comprá miel pura en ${SITIO.localidad}, ${SITIO.provincia}: miel de algarrobo, mistol, tusca, chañar y del monte. Pedidos por WhatsApp.`,
+    `Comprá miel multifloral, miel con nueces y miel con frutos secos en ${SITIO.localidad}, ${SITIO.provincia}. Pedidos por WhatsApp.`,
   applicationName: SITIO.nombre,
   referrer: "origin-when-cross-origin",
   keywords: [
@@ -39,10 +39,7 @@ export const metadata: Metadata = {
     `miel pura ${SITIO.localidad}`,
     `venta de miel ${SITIO.provincia}`,
     `productores de miel ${SITIO.localidad}`,
-    "miel de algarrobo",
-    "miel de mistol",
-    "miel de tusca",
-    "miel de chañar",
+    "miel multifloral",
     "miel del monte santiagueño",
     "miel pura de abeja",
     "propóleo",
@@ -92,7 +89,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1c150e",
+  themeColor: "#24372c",
   colorScheme: "light",
 };
 
@@ -110,11 +107,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           <main id="contenido">{children}</main>
           <Footer />
-          <AbejasAmbiente />
           <CartSheet />
           <BarraPedidoMovil />
           <BotonWhatsApp />
         </CartProvider>
+        <AbejasAmbiente />
         <DatosEstructurados />
       </body>
     </html>

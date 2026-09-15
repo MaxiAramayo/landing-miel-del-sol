@@ -10,7 +10,7 @@ type Tono = "claro" | "hondo" | "oscuro" | "panal";
 const FONDOS: Record<Tono, string> = {
   claro: "bg-crema-suave text-cacao",
   hondo: "bg-crema-hondo text-cacao",
-  oscuro: "textura-panal text-crema",
+  oscuro: "bg-monte text-crema",
   panal: "trama-panal text-crema",
 };
 
@@ -29,7 +29,7 @@ export function Section({
     <section
       id={id}
       // scroll-mt compensa el header fijo al navegar por anclas.
-      className={`scroll-mt-24 border-t border-cacao/15 py-20 sm:py-28 lg:py-32 ${FONDOS[tono]} ${className ?? ""}`}
+      className={`scroll-mt-24 border-t border-cacao/15 py-14 sm:py-20 lg:py-24 ${FONDOS[tono]} ${className ?? ""}`}
     >
       <div className="contenedor">{children}</div>
     </section>
@@ -50,7 +50,7 @@ export function EncabezadoSeccion({
   centrado?: boolean;
 }) {
   return (
-    <header className={`max-w-3xl ${centrado ? "mx-auto text-center" : ""}`}>
+    <header data-reveal className={`max-w-3xl ${centrado ? "mx-auto text-center" : ""}`}>
       {ojo && (
         <p
           className={`etiqueta-cosecha ${

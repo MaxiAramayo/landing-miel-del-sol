@@ -6,10 +6,10 @@ const PILARES = [
   {
     titulo: "Colmenas propias",
     texto:
-      "No compramos miel a terceros para revender. Todo lo que envasamos sale de nuestras colmenas, y sabemos de qué apiario vino cada lote.",
+      "No compramos miel a terceros para revender. Todo lo que envasamos sale de nuestras colmenas y de nuestra propia cosecha.",
   },
   {
-    titulo: "Una cosecha por año",
+    titulo: "Al ritmo del monte",
     texto:
       "La temporada va de septiembre a marzo. Cosechamos cuando el cuadro está operculado, no cuando conviene: apurar una cosecha se nota en el frasco.",
   },
@@ -42,14 +42,16 @@ export function Nosotros() {
 
       <div className="mt-16 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
         <figure>
-          <div className="relative aspect-[5/6] overflow-hidden bg-cacao/10 sm:aspect-[4/3] lg:aspect-[5/6]">
+          <div data-parallax className="foto-editorial relative aspect-[4/3] overflow-hidden bg-cacao/10 lg:aspect-[5/6]">
+            <div data-parallax-capa className="absolute -inset-y-[7%] inset-x-0">
             <Image
-              src="/fotos/apiario/campo-colmenas-propio.jpg"
-              alt="Colmenas de Miel del Sol entre la floración amarilla"
+              src="/fotos/apiario/trabajo-en-equipo.jpg"
+              alt="Apicultores de Miel del Sol trabajando juntos en el monte"
               fill
               sizes="(max-width: 1024px) 100vw, 55vw"
               className="object-cover object-center"
             />
+            </div>
           </div>
           <figcaption className="mt-3 flex justify-between gap-4 border-t border-cacao/35 pt-3 text-xs text-cacao-suave">
             <span>Campo y colmenas propias</span>

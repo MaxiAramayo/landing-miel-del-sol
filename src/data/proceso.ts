@@ -23,7 +23,7 @@ export const PROCESO: readonly PasoProceso[] = [
       "Retiramos sólo los cuadros que están operculados, es decir, sellados con cera por las abejas. Ese sello es la señal de que la miel ya está en su punto.",
     detalle:
       "El opérculo indica que la miel bajó de 20% de humedad, que es el límite que fija el Código Alimentario Argentino. Un cuadro sin operculán se deja en la colmena y se espera.",
-    foto: "/fotos/apiario/cuadro-revision-propio.jpg",
+    foto: "/fotos/apiario/alza-llena-abejas.jpg",
   },
   {
     id: "traslado",
@@ -50,7 +50,7 @@ export const PROCESO: readonly PasoProceso[] = [
       "Los cuadros van al extractor, que gira y saca la miel por fuerza centrífuga. El panal queda entero y vuelve a la colmena para que las abejas lo reutilicen.",
     detalle:
       "Es extracción en frío: no se calienta nada. El calor acelera la degradación de la miel y sube el HMF, un indicador que se usa justamente para detectar mieles sobrecalentadas.",
-    foto: "/fotos/proceso/05-extraccion.jpg",
+    foto: "/fotos/proceso/extractor-centrifuga.webp",
   },
   {
     id: "decantacion",
@@ -72,11 +72,11 @@ export const PROCESO: readonly PasoProceso[] = [
   },
   {
     id: "envasado",
-    titulo: "Envasado y loteado",
+    titulo: "Envasado",
     descripcion:
-      "Envasamos en frascos de vidrio, con tapa a rosca y precinto de garantía. Cada frasco sale con su número de lote y su fecha de vencimiento.",
+      "Envasamos la miel en frascos de vidrio, con tapa a rosca y precinto de garantía. Cada frasco se prepara y revisa antes de salir.",
     detalle:
-      "El lote permite rastrear un frasco hasta la cosecha y el apiario del que salió. Si alguna vez hay una consulta sobre un frasco puntual, con ese número sabemos exactamente de dónde vino.",
-    foto: "/fotos/proceso/08-envasado.jpg",
+      "El envasado se hace con la miel ya decantada y lista. Así cuidamos su textura, su aroma y la presentación con la que llega a tu mesa.",
+    foto: "/fotos/proceso/envasado-real.webp",
   },
 ] as const;

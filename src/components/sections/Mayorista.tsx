@@ -47,14 +47,17 @@ export function Mayorista() {
           </Boton>
         </div>
 
-        <figure className="relative aspect-4/3 overflow-hidden border border-crema/20">
+        <figure data-parallax className="relative aspect-4/3 overflow-hidden border border-crema/20">
+          <div data-parallax-capa className="absolute -inset-y-[7%] inset-x-0">
           <Image
-            src="/fotos/mayorista.jpg"
-            alt="Cajas de frascos de miel preparadas para despacho mayorista"
+            src="/fotos/editorial/mayorista-frascos.webp"
+            alt="Presentación ilustrativa de frascos de Miel del Sol en una caja para comercios"
             fill
             sizes="(max-width: 1024px) 92vw, 46vw"
             className="object-cover"
           />
+          </div>
+          <figcaption className="absolute bottom-0 inset-x-0 bg-monte/90 px-4 py-2 text-xs text-crema/85">Miel del Sol para tu comercio · Presentación ilustrativa</figcaption>
         </figure>
       </div>
     </Section>

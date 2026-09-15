@@ -1,4 +1,4 @@
-import { CONTACTO, INSTAGRAM_URL, SITIO } from "@/data/site";
+import { CONTACTO, INSTAGRAM_URL, SITIO, VENTA } from "@/data/site";
 import { Boton, IconoWhatsApp } from "@/components/ui/Boton";
 import { EncabezadoSeccion, Section } from "@/components/ui/Section";
 import { enlaceConsulta } from "@/lib/whatsapp";
@@ -38,8 +38,8 @@ export function Contacto() {
         titulo="Escribinos y coordinamos"
         bajada={
           <>
-            Estamos en {SITIO.localidad}, {SITIO.provincia}. Entregamos en la zona y
-            enviamos al resto del país. {CONTACTO.horarios}.
+            Estamos en {SITIO.localidad}, {SITIO.provincia}. Hacemos delivery en Frías y
+            enviamos al resto del país mediante couriers. {CONTACTO.horarios}.
           </>
         }
       />
@@ -64,6 +64,19 @@ export function Contacto() {
             <span className="mt-2 text-xs leading-snug text-cacao-tenue">{canal.nota}</span>
           </a>
         ))}
+      </div>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <section className="border border-cacao/25 p-5">
+          <p className="etiqueta-cosecha text-monte">Formas de pago</p>
+          <p className="mt-3 font-display text-xl">Todas las formas de pago</p>
+          <p className="mt-2 text-sm leading-relaxed text-cacao-tenue">{VENTA.pagos.join(" · ")}</p>
+        </section>
+        <section className="border border-cacao/25 p-5">
+          <p className="etiqueta-cosecha text-monte">Entregas</p>
+          <p className="mt-3 font-display text-xl">De Frías al resto del país</p>
+          <p className="mt-2 text-sm leading-relaxed text-cacao-tenue">{VENTA.entregas.join(" · ")}</p>
+        </section>
       </div>
 
       <div className="mt-12 text-center">

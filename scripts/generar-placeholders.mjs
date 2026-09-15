@@ -5,15 +5,20 @@
  * sin archivos, `next/image` devuelve 404 y la página queda llena de íconos
  * rotos. Cada placeholder lleva escrito qué foto va en ese lugar.
  *
- * Para reemplazar: pisar el archivo con la foto real, respetando el nombre.
- * No hay que tocar código ni volver a correr este script.
- *
  *   node scripts/generar-placeholders.mjs
+ *
+ * **No pisa archivos existentes.** Antes sí lo hacía, y con las fotos reales ya
+ * cargadas eso pasó de ser inofensivo a ser una forma de perder trabajo: correr
+ * el script reemplazaba fotos buenas por carteles. Para regenerar una a mano,
+ * borrala primero, o pasá `--forzar` sabiendo lo que hacés.
+ *
+ * La lista quedó en los pasos del proceso que todavía no tienen foto. El resto
+ * de los slots ya tienen foto real; ver TODO_MARCA.md.
  *
  * Usa sharp, que ya viene con Next para optimizar imágenes.
  */
 import { createRequire } from "node:module";
-import { mkdir, writeFile } from "node:fs/promises";
+import { access, mkdir, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { glob } from "node:fs/promises";
 
@@ -36,54 +41,12 @@ const RAIZ = resolve(process.cwd(), "public");
 
 /** Cada entrada es [ruta, texto, ancho, alto, tono]. */
 const IMAGENES = [
-  // Hero y aperturas
-  ["fotos/hero-apiario.jpg", "Apiario en el monte", 1600, 1200, 28],
-  ["fotos/mayorista.jpg", "Cajas listas para despacho", 1400, 1000, 32],
-
-  // Apiario y galería
-  ["fotos/apiario/colmenas-monte.jpg", "Colmenas en el monte", 1400, 1000, 30],
-  ["fotos/apiario/cuadro-operculado.jpg", "Cuadro operculado", 900, 1200, 38],
-  ["fotos/apiario/abejas-piquera.jpg", "Abejas en la piquera", 1000, 1000, 24],
-  ["fotos/apiario/floracion-algarrobo.jpg", "Algarrobo en flor", 900, 1200, 44],
-  ["fotos/apiario/revision-colmena.jpg", "Revisión de colmena", 1400, 1000, 20],
-  ["fotos/apiario/miel-cayendo.jpg", "Miel cayendo", 1000, 1000, 36],
-  ["fotos/apiario/atardecer-apiario.jpg", "Atardecer en el apiario", 1400, 1000, 16],
-  ["fotos/apiario/frascos-terminados.jpg", "Frascos terminados", 900, 1200, 34],
-
-  // Floraciones
-  ["fotos/floraciones/tusca.jpg", "Tusca", 800, 1000, 46],
-  ["fotos/floraciones/chanar.jpg", "Chañar", 800, 1000, 42],
-  ["fotos/floraciones/algarrobo.jpg", "Algarrobo", 800, 1000, 38],
-  ["fotos/floraciones/mistol.jpg", "Mistol", 800, 1000, 26],
-  ["fotos/floraciones/quebracho.jpg", "Quebracho blanco", 800, 1000, 30],
-  ["fotos/floraciones/monte.jpg", "Monte multifloral", 800, 1000, 34],
-
-  // Proceso
-  ["fotos/proceso/01-revision.jpg", "Revisión de colmenas", 1200, 900, 22],
-  ["fotos/proceso/02-cosecha.jpg", "Cosecha de alzas", 1200, 900, 26],
-  ["fotos/proceso/03-traslado.jpg", "Traslado a la sala", 1200, 900, 30],
+  // Los pasos de la sala de extracción son los únicos que siguen sin foto real.
   ["fotos/proceso/04-desoperculado.jpg", "Desoperculado", 1200, 900, 34],
   ["fotos/proceso/05-extraccion.jpg", "Extracción en centrífuga", 1200, 900, 38],
   ["fotos/proceso/06-decantacion.jpg", "Decantación y filtrado", 1200, 900, 42],
   ["fotos/proceso/07-maduracion.jpg", "Maduración", 1200, 900, 46],
   ["fotos/proceso/08-envasado.jpg", "Envasado y loteado", 1200, 900, 50],
-
-  // Productos
-  ["fotos/productos/miel-monte.jpg", "Miel del monte", 1000, 1000, 34],
-  ["fotos/productos/miel-algarrobo.jpg", "Miel de algarrobo", 1000, 1000, 38],
-  ["fotos/productos/miel-mistol.jpg", "Miel de mistol", 1000, 1000, 24],
-  ["fotos/productos/miel-tusca.jpg", "Miel de tusca", 1000, 1000, 44],
-  ["fotos/productos/miel-chanar.jpg", "Miel de chañar", 1000, 1000, 42],
-  ["fotos/productos/miel-en-panal.jpg", "Miel en panal", 1000, 1000, 30],
-  ["fotos/productos/polen.jpg", "Polen de abeja", 1000, 1000, 46],
-  ["fotos/productos/miel-con-polen.jpg", "Miel con polen", 1000, 1000, 40],
-  ["fotos/productos/miel-con-nueces.jpg", "Miel con nueces", 1000, 1000, 28],
-  ["fotos/productos/miel-con-frutos-secos.jpg", "Miel con frutos secos", 1000, 1000, 26],
-  ["fotos/productos/propoleo.jpg", "Propóleo en gotas", 1000, 1000, 20],
-  ["fotos/productos/cera.jpg", "Cera de abeja", 1000, 1000, 48],
-
-  // Respaldo del visor 3D cuando no hay WebGL
-  ["fotos/frasco-fallback.jpg", "Frasco de miel", 1000, 1200, 36],
 ];
 
 function escaparXml(texto) {
@@ -133,15 +96,36 @@ function svgPlaceholder(texto, ancho, alto, tono) {
 }
 
 const sharp = await cargarSharp();
+const forzar = process.argv.includes("--forzar");
+
+async function existe(ruta) {
+  try {
+    await access(ruta);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+let generados = 0;
+let salteados = 0;
 
 for (const [ruta, texto, ancho, alto, tono] of IMAGENES) {
   const destino = join(RAIZ, ruta);
+
+  if (!forzar && (await existe(destino))) {
+    console.log(`· ${ruta}  ya existe, no se toca`);
+    salteados += 1;
+    continue;
+  }
+
   await mkdir(dirname(destino), { recursive: true });
   const jpeg = await sharp(svgPlaceholder(texto, ancho, alto, tono))
     .jpeg({ quality: 78, progressive: true })
     .toBuffer();
   await writeFile(destino, jpeg);
   console.log(`✓ ${ruta}  ${ancho}×${alto}`);
+  generados += 1;
 }
 
-console.log(`\n${IMAGENES.length} placeholders generados en public/fotos/`);
+console.log(`\n${generados} generados, ${salteados} salteados por existir ya.`);

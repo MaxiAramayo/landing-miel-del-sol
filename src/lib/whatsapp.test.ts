@@ -119,9 +119,10 @@ describe("prepararPedido · texto", () => {
 
   it("distingue el pedido mayorista del minorista en el texto", () => {
     expect(prepararPedido(carrito([item()]), CONFIG).texto).toContain("*minorista*");
-    expect(
-      prepararPedido(carrito([item({ cantidad: 12 })], "mayorista"), CONFIG).texto,
-    ).toContain("*por mayor*");
+    const pedidoMayorista = prepararPedido(carrito([item({ cantidad: 12 })], "mayorista"), CONFIG);
+    expect(pedidoMayorista.texto).toContain("*por mayor*");
+    expect(pedidoMayorista.texto).toContain("precio mayorista a confirmar");
+    expect(pedidoMayorista.texto).not.toContain("$96.000");
   });
 
   it("singulariza correctamente una sola unidad", () => {

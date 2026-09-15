@@ -116,18 +116,25 @@ function encabezado(estado: EstadoCarrito): string {
 const CIERRE = "¿Me confirman disponibilidad, precio final y forma de envío? ¡Gracias!";
 
 function textoDetallado(estado: EstadoCarrito, totales: Totales): string {
-  const lineas = estado.items.map(lineaDePedido).join("\n");
-  return [encabezado(estado), "", lineas, "", lineaDeTotal(totales), "", CIERRE].join("\n");
+  const esMayorista = estado.modo === "mayorista";
+  const lineas = estado.items.map((item) => lineaDePedido(item, esMayorista)).join("\n");
+  return [encabezado(estado), "", lineas, "", lineaDeTotal(totales, esMayorista), "", CIERRE].join("\n");
 }
 
-function lineaDePedido(item: ItemCarrito): string {
+function lineaDePedido(item: ItemCarrito, esMayorista: boolean): string {
+  if (esMayorista) {
+    return `• ${item.nombre} — ${item.presentacion} × ${item.cantidad} — precio mayorista a confirmar`;
+  }
+
   const importe =
     item.precio === null ? "a confirmar" : formatearPrecio(item.precio * item.cantidad);
   return `• ${item.nombre} — ${item.presentacion} × ${item.cantidad} — ${importe}`;
 }
 
-function lineaDeTotal(totales: Totales): string {
+function lineaDeTotal(totales: Totales, esMayorista: boolean): string {
   const unidades = `${totales.unidades} ${pluralizar(totales.unidades, "unidad", "unidades")}`;
+
+  if (esMayorista) return `*Total: ${unidades}* (precio mayorista a confirmar)`;
 
   // Sin un solo precio cargado, un "Total: $0" sería directamente engañoso.
   if (totales.lineasSinPrecio === totales.lineas) {

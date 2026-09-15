@@ -92,7 +92,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const agregar = useCallback(
     (producto: Producto, presentacion: Presentacion, cantidad = 1) => {
       despachar({ tipo: "agregar", item: itemDesdeCatalogo(producto, presentacion, cantidad) });
-      setPanelAbierto(true);
     },
     [],
   );
@@ -111,6 +110,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
     despachar({ tipo: "cambiarModo", modo });
   }, []);
 
+  const abrirPanel = useCallback(() => setPanelAbierto(true), []);
+  const cerrarPanel = useCallback(() => setPanelAbierto(false), []);
+
   const valor = useMemo<ContextoCarrito>(
     () => ({
       estado,
@@ -122,10 +124,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       establecerCantidad,
       vaciar,
       cambiarModo,
-      abrirPanel: () => setPanelAbierto(true),
-      cerrarPanel: () => setPanelAbierto(false),
+      abrirPanel,
+      cerrarPanel,
     }),
-    [estado, panelAbierto, agregar, quitar, establecerCantidad, vaciar, cambiarModo],
+    [estado, panelAbierto, agregar, quitar, establecerCantidad, vaciar, cambiarModo, abrirPanel, cerrarPanel],
   );
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;

@@ -52,12 +52,7 @@ export const FLORACIONES: readonly Floracion[] = [
       "La miel emblema del monte santiagueño. Ámbar clara, de dulzor redondo y aroma cálido a madera dulce.",
     notas: ["Vainilla suave", "Caramelo claro", "Amaderado gentil"],
     cristalizacion: "Cristaliza fina y cremosa entre los 4 y 8 meses.",
-    foto: "/fotos/floraciones/algarrobo-real.jpg",
-    creditoFoto: {
-      autor: "Krzysztof Ziarnek, Kenraiz",
-      licencia: "CC BY-SA 4.0",
-      url: "https://commons.wikimedia.org/wiki/File:Prosopis_alba_kz01.jpg",
-    },
+    foto: "/fotos/floraciones/algarrobo-apiario.webp",
   },
   {
     id: "mistol",
@@ -69,12 +64,7 @@ export const FLORACIONES: readonly Floracion[] = [
       "La más intensa de todas. Ámbar oscura, densa, con carácter y un dejo balsámico que no pasa desapercibido.",
     notas: ["Frutal maduro", "Amaderado", "Toque balsámico"],
     cristalizacion: "Cristalización lenta, suele mantenerse líquida más de un año.",
-    foto: "/fotos/floraciones/mistol-real.jpg",
-    creditoFoto: {
-      autor: "fchieffo",
-      licencia: "CC BY 4.0",
-      url: "https://www.inaturalist.org/observations/341597452",
-    },
+    foto: "/fotos/floraciones/mistol-apiario.webp",
   },
   {
     id: "quebracho-blanco",

@@ -1,6 +1,6 @@
 /**
- * Dos abejas ambientales dibujadas en SVG. El movimiento vive en CSS para no
- * hidratar un componente que no tiene interacción ni estado.
+ * Dos abejas ambientales dibujadas en SVG. Sus trayectorias y el aleteo viven
+ * en CSS: no hace falta hidratar un componente puramente decorativo.
  */
 export function AbejasAmbiente() {
   return (
@@ -18,8 +18,8 @@ export function AbejasAmbiente() {
 function AbejaIlustrada() {
   return (
     <svg viewBox="0 0 68 48" role="presentation" focusable="false">
-      <ellipse cx="27" cy="14" rx="16" ry="9" fill="#f3e6cf" fillOpacity="0.82" transform="rotate(-24 27 14)" />
-      <ellipse cx="41" cy="13" rx="16" ry="9" fill="#f3e6cf" fillOpacity="0.72" transform="rotate(25 41 13)" />
+      <ellipse className="ala-abeja ala-abeja-izquierda" cx="27" cy="14" rx="16" ry="9" fill="#f3e6cf" fillOpacity="0.82" transform="rotate(-24 27 14)" />
+      <ellipse className="ala-abeja ala-abeja-derecha" cx="41" cy="13" rx="16" ry="9" fill="#f3e6cf" fillOpacity="0.72" transform="rotate(25 41 13)" />
       <ellipse cx="35" cy="29" rx="19" ry="12" fill="#c89d2a" />
       <path d="M24 21c-2 5-2 11 0 16M34 17c-2 8-2 16 0 24M44 20c2 5 2 11 0 17" fill="none" stroke="#2e2113" strokeWidth="4" />
       <circle cx="54" cy="28" r="8" fill="#2e2113" />

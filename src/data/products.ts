@@ -4,11 +4,9 @@ import type { Producto } from "@/lib/tipos";
  * Catálogo completo. Fuente única de verdad para la grilla, el carrito,
  * el mensaje de WhatsApp y el JSON-LD de productos.
  *
- * ⚠️ PRECIOS — todos los `precio` están en `null` a propósito: la lista real
- * todavía no está definida. Con `null`, el sitio muestra "Consultar" y el
- * carrito arma el pedido por cantidades, sin inventar importes. Al cargar un
- * número (en pesos, sin centavos) ese producto pasa solo a mostrar precio y a
- * sumar al total. Se puede hacer de a uno.
+ * PRECIOS — los importes publicados son minoristas y corresponden a la lista
+ * vigente. Los productos sin un importe definido quedan como "Consultar".
+ * Las condiciones y los precios mayoristas se coordinan por WhatsApp.
  *
  * ⚠️ TEXTOS — descripciones en borrador, para corregir con la realidad del campo.
  *
@@ -21,115 +19,62 @@ export const PRODUCTOS: readonly Producto[] = [
   /* ------------------------------- Mieles -------------------------------- */
   {
     id: "miel-monte",
-    nombre: "Miel del monte",
+    nombre: "Miel multifloral",
     categoria: "miel",
     floracion: "monte",
-    resumen: "Multifloral de las especies nativas del Chaco seco. La más versátil.",
+    resumen: "Miel oscura del monte santiagueño. Muchas flores, una sola miel.",
     descripcion:
       "Nuestra miel multifloral reúne todo lo que floreció en el monte durante la temporada. " +
       "Cambia de cosecha en cosecha según cómo vino el año, y por eso nunca hay dos partidas idénticas. " +
       "Es la más equilibrada para el uso diario: va bien en el mate cocido, en tostadas y para cocinar.",
     presentaciones: [
-      { id: "250", cantidad: 250, unidad: "g", precio: null },
-      { id: "500", cantidad: 500, unidad: "g", precio: null, destacada: true },
-      { id: "1000", cantidad: 1000, unidad: "g", precio: null },
+      { id: "250", cantidad: 250, unidad: "g", precio: 5000 },
+      { id: "500", cantidad: 500, unidad: "g", precio: 7000, destacada: true },
+      { id: "1000", cantidad: 1000, unidad: "g", precio: 11000 },
     ],
-    foto: "/fotos/productos/miel-monte-catalogo.jpg",
+    foto: "/fotos/editorial/catalogo-miel-oscura.webp",
     disponibilidad: "disponible",
     caracteristicas: [
       "100% miel pura de abeja, sin agregados",
       "Decantada y filtrada en frío, nunca pasteurizada",
-      "Lote y vencimiento impresos en cada frasco",
+      "Envasada en frascos de vidrio con tapa y precinto",
     ],
     destacado: true,
   },
   {
-    id: "miel-algarrobo",
-    nombre: "Miel de algarrobo",
+    id: "miel-con-nueces",
+    nombre: "Miel con nueces",
     categoria: "miel",
-    floracion: "algarrobo",
-    resumen: "Ámbar clara y de dulzor redondo. La miel emblema del monte santiagueño.",
+    resumen: "Miel multifloral con nueces, en frasco de 500 g.",
     descripcion:
-      "Cosechada de la floración del algarrobo blanco y negro, entre octubre y noviembre. " +
-      "Es una miel de dulzor parejo, con aroma cálido a madera dulce y un final a vainilla suave. " +
-      "Si nunca probaste una miel monofloral del monte, empezá por esta.",
-    presentaciones: [
-      { id: "250", cantidad: 250, unidad: "g", precio: null },
-      { id: "500", cantidad: 500, unidad: "g", precio: null, destacada: true },
-      { id: "1000", cantidad: 1000, unidad: "g", precio: null },
-    ],
-    foto: "/fotos/productos/miel-algarrobo-catalogo.jpg",
+      "Miel multifloral del monte con nueces, lista para disfrutar en el desayuno, una picada o como un regalo distinto.",
+    presentaciones: [{ id: "500", cantidad: 500, unidad: "g", precio: 10000, destacada: true }],
+    foto: "/fotos/productos/miel-nueces-frontal.webp",
+    fotoSecundaria: {
+      src: "/fotos/productos/miel-nueces-lateral.webp",
+      alt: "Frasco de Miel del Sol con nueces visto de costado, mostrando las nueces dentro de la miel",
+    },
     disponibilidad: "disponible",
     caracteristicas: [
-      "Monofloral de Prosopis alba y Prosopis nigra",
-      "Cosecha de primavera, entre octubre y noviembre",
-      "Cristaliza fina y cremosa: es señal de miel pura",
+      "Miel multifloral de nuestra cosecha",
+      "Con nueces",
+      "Presentación de 500 g",
     ],
-    destacado: true,
   },
   {
-    id: "miel-mistol",
-    nombre: "Miel de mistol",
+    id: "miel-con-frutos-secos",
+    nombre: "Miel con frutos secos",
     categoria: "miel",
-    floracion: "mistol",
-    resumen: "Ámbar oscura e intensa, con carácter. Para quien busca sabor fuerte.",
+    resumen: "Miel multifloral con frutos secos, en frasco de 500 g.",
     descripcion:
-      "La más intensa de nuestras mieles. Oscura, densa, con notas frutales maduras y un dejo " +
-      "balsámico que la vuelve inconfundible. Se lleva bien con quesos estacionados y con panificados de masa madre.",
-    presentaciones: [
-      { id: "250", cantidad: 250, unidad: "g", precio: null },
-      { id: "500", cantidad: 500, unidad: "g", precio: null, destacada: true },
-      { id: "1000", cantidad: 1000, unidad: "g", precio: null },
-    ],
-    foto: "/fotos/productos/miel-mistol-catalogo.jpg",
+      "Miel multifloral del monte combinada con frutos secos, en una presentación artesanal para compartir o regalar.",
+    presentaciones: [{ id: "500", cantidad: 500, unidad: "g", precio: 12000, destacada: true }],
+    foto: "/fotos/productos/miel-frutos-secos.webp",
     disponibilidad: "disponible",
     caracteristicas: [
-      "Monofloral de Ziziphus mistol",
-      "Se mantiene líquida más tiempo que el resto",
-      "Producción acotada: depende de cómo venga la floración",
-    ],
-  },
-  {
-    id: "miel-tusca",
-    nombre: "Miel de tusca",
-    categoria: "miel",
-    floracion: "tusca",
-    resumen: "La primera cosecha del año. Muy perfumada y de dulzor limpio.",
-    descripcion:
-      "Sale de la floración más temprana del monte, entre septiembre y octubre. " +
-      "Es una miel clara, con un perfume floral marcado que se siente apenas se abre el frasco.",
-    presentaciones: [
-      { id: "250", cantidad: 250, unidad: "g", precio: null },
-      { id: "500", cantidad: 500, unidad: "g", precio: null, destacada: true },
-      { id: "1000", cantidad: 1000, unidad: "g", precio: null },
-    ],
-    foto: "/fotos/productos/miel-tusca-catalogo.jpg",
-    disponibilidad: "por-temporada",
-    caracteristicas: [
-      "Monofloral de Vachellia aroma",
-      "Primera cosecha de la temporada",
-      "Cantidad limitada por lo corto de la floración",
-    ],
-  },
-  {
-    id: "miel-chanar",
-    nombre: "Miel de chañar",
-    categoria: "miel",
-    floracion: "chanar",
-    resumen: "Clara y delicada, de las más suaves que da el monte.",
-    descripcion:
-      "De la floración del chañar, entre septiembre y octubre. Es la más suave de nuestras mieles: " +
-      "clara, de textura liviana y sabor amable, ideal para quienes encuentran otras mieles demasiado intensas.",
-    presentaciones: [
-      { id: "250", cantidad: 250, unidad: "g", precio: null },
-      { id: "500", cantidad: 500, unidad: "g", precio: null, destacada: true },
-    ],
-    foto: "/fotos/productos/miel-chanar-catalogo.jpg",
-    disponibilidad: "por-temporada",
-    caracteristicas: [
-      "Monofloral de Geoffroea decorticans",
-      "Producción muy acotada",
-      "La más suave de nuestra línea",
+      "Miel multifloral de nuestra cosecha",
+      "Con frutos secos",
+      "Presentación de 500 g",
     ],
   },
 
@@ -164,77 +109,13 @@ export const PRODUCTOS: readonly Producto[] = [
       "El polen que las abejas juntan de las flores del monte, recolectado en la piquera y secado a baja " +
       "temperatura para conservar color y aroma. Son granitos de distintos colores, uno por cada flor visitada. " +
       "Se usa sobre yogur, frutas o licuados.",
-    presentaciones: [
-      { id: "150", cantidad: 150, unidad: "g", precio: null, destacada: true },
-      { id: "250", cantidad: 250, unidad: "g", precio: null },
-    ],
-    foto: "/fotos/productos/polen-catalogo.jpg",
+    presentaciones: [{ id: "100", cantidad: 100, unidad: "g", precio: null, destacada: true }],
+    foto: "/fotos/productos/polen-real.webp",
     disponibilidad: "por-temporada",
     caracteristicas: [
       "Secado a baja temperatura, sin aditivos",
       "Multicolor: cada tono es una flor distinta del monte",
       "Conservar en frasco cerrado, en lugar fresco y seco",
-    ],
-  },
-  {
-    id: "miel-con-polen",
-    nombre: "Miel con polen",
-    categoria: "derivado",
-    resumen: "Nuestra miel multifloral con granos de polen incorporados.",
-    descripcion:
-      "Miel del monte con polen de nuestras propias colmenas, mezclado en frío para que los granos queden enteros. " +
-      "Combina la textura de la miel con el crocante del polen.",
-    presentaciones: [
-      { id: "250", cantidad: 250, unidad: "g", precio: null, destacada: true },
-      { id: "500", cantidad: 500, unidad: "g", precio: null },
-    ],
-    foto: "/fotos/productos/miel-con-polen-catalogo.jpg",
-    disponibilidad: "disponible",
-    caracteristicas: [
-      "Mezclada en frío para no dañar el polen",
-      "Miel y polen, nada más",
-      "Ambos ingredientes de nuestras colmenas",
-    ],
-  },
-  {
-    id: "miel-con-nueces",
-    nombre: "Miel con nueces",
-    categoria: "derivado",
-    resumen: "Miel del monte con nueces enteras en el frasco.",
-    descripcion:
-      "Nueces enteras sumergidas en nuestra miel multifloral. La miel toma de a poco el aroma de la nuez y " +
-      "la nuez se ablanda apenas. Es el producto que más se elige para regalar.",
-    presentaciones: [
-      { id: "250", cantidad: 250, unidad: "g", precio: null, destacada: true },
-      { id: "500", cantidad: 500, unidad: "g", precio: null },
-    ],
-    foto: "/fotos/productos/miel-con-nueces-catalogo.jpg",
-    disponibilidad: "disponible",
-    caracteristicas: [
-      "Nueces enteras, no en trozos",
-      "Sin conservantes ni jarabes agregados",
-      "Contiene frutos secos: atención en caso de alergia",
-    ],
-    destacado: true,
-  },
-  {
-    id: "miel-con-frutos-secos",
-    nombre: "Miel con frutos secos",
-    categoria: "derivado",
-    resumen: "Mix de almendras, castañas de cajú y maní sobre miel del monte.",
-    descripcion:
-      "Una mezcla de frutos secos seleccionados dentro de nuestra miel multifloral. " +
-      "Más variado que la versión con nueces, y con más textura en cada cucharada.",
-    presentaciones: [
-      { id: "250", cantidad: 250, unidad: "g", precio: null, destacada: true },
-      { id: "500", cantidad: 500, unidad: "g", precio: null },
-    ],
-    foto: "/fotos/productos/miel-con-frutos-secos-catalogo.jpg",
-    disponibilidad: "disponible",
-    caracteristicas: [
-      "Mix de almendras, castañas de cajú y maní",
-      "Sin conservantes ni jarabes agregados",
-      "Contiene frutos secos y maní: atención en caso de alergia",
     ],
   },
   {
@@ -260,17 +141,18 @@ export const PRODUCTOS: readonly Producto[] = [
     id: "cera",
     nombre: "Cera de abeja",
     categoria: "derivado",
-    resumen: "Cera filtrada en barra, para velas, cosmética artesanal o encerado.",
+    resumen: "Cera pura en pieza moldeada con relieve de abeja, para uso artesanal.",
     descripcion:
       "La cera de los opérculos que sacamos al desopercular los cuadros, derretida y filtrada. " +
-      "Queda en barras listas para trabajar: velas, cosmética artesanal, encerado de madera o de hilo.",
+      "La presentamos en una pieza circular moldeada con relieve de abeja, lista para velas, cosmética artesanal o encerado.",
     presentaciones: [
-      { id: "100", cantidad: 100, unidad: "g", precio: null, destacada: true },
+      { id: "100", cantidad: 100, unidad: "g", precio: 3000, destacada: true },
     ],
-    foto: "/fotos/productos/cera-catalogo.jpg",
+    foto: "/fotos/productos/cera-molde-abeja.webp",
     disponibilidad: "disponible",
     caracteristicas: [
       "Cera de opérculo, derretida y filtrada",
+      "Pieza circular con relieve de abeja",
       "Sin mezclas con parafina ni ceras vegetales",
       "Uso artesanal, no alimenticio",
     ],
@@ -282,7 +164,3 @@ export function buscarProducto(id: string): Producto | undefined {
 }
 
 export const PRODUCTOS_DESTACADOS = PRODUCTOS.filter((p) => p.destacado);
-
-/** Tamaños que se pueden explorar en el visor 3D, en gramos. */
-export const TAMANOS_3D = [250, 500, 1000] as const;
-export type Tamano3D = (typeof TAMANOS_3D)[number];

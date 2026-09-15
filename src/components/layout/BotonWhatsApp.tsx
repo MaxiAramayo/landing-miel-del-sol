@@ -10,7 +10,7 @@ import { enlaceConsulta } from "@/lib/whatsapp";
  * en todo el scroll.
  *
  * Aparece recién después del hero, donde ya hay un CTA de WhatsApp bien visible.
- * Superponerlo desde el arranque sería redundante y taparía el frasco 3D.
+ * Superponerlo desde el arranque sería redundante con las acciones del hero.
  *
  * Sube de posición cuando la barra de pedido está en pantalla, para no
  * quedar uno encima del otro en mobile.
