@@ -33,7 +33,7 @@ export function Hero() {
         </div>
         <figure data-parallax className="hero-foto relative aspect-[5/4] lg:aspect-[4/5]">
           <div className="absolute inset-0 overflow-hidden rounded-t-[45%] rounded-b-sm">
-            <div data-parallax-capa className="absolute -inset-y-[7%] inset-x-0">
+            <div data-parallax-capa className="absolute -inset-y-[13%] inset-x-0">
               <div data-hero-imagen className="absolute inset-0">
                 <Image src="/fotos/editorial/miel-cayendo-editorial.webp"
                   alt="Miel ámbar oscura cayendo de un mielero, junto a un frasco de Miel del Sol"

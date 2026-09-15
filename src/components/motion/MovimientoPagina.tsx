@@ -14,6 +14,19 @@ export function MovimientoPagina({ children }: { children: ReactNode }) {
     const contenedor = raiz.current;
     if (!contenedor) return;
     const medios = gsap.matchMedia();
+    const aplicarParallax = (desplazamiento: number, suavizado: number) => {
+      contenedor.querySelectorAll<HTMLElement>("[data-parallax]").forEach((marco) => {
+        const capa = marco.querySelector("[data-parallax-capa]");
+        if (!capa) return;
+
+        gsap.fromTo(capa, { yPercent: -desplazamiento }, {
+          yPercent: desplazamiento, ease: "none", scrollTrigger: {
+            trigger: marco, start: "clamp(top bottom)", end: "clamp(bottom top)",
+            scrub: suavizado, invalidateOnRefresh: true,
+          },
+        });
+      });
+    };
     medios.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.timeline({ defaults: { duration: 0.7, ease: "power3.out" } })
         .from(contenedor.querySelectorAll("[data-hero-entrada]"), { y: 28, stagger: 0.09, clearProps: "transform" }, 0)
@@ -34,16 +47,10 @@ export function MovimientoPagina({ children }: { children: ReactNode }) {
         } });
     });
     medios.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-      contenedor.querySelectorAll<HTMLElement>("[data-parallax]").forEach((marco) => {
-        const capa = marco.querySelector("[data-parallax-capa]");
-        if (!capa) return;
-        gsap.fromTo(capa, { yPercent: -5 }, {
-          yPercent: 5, ease: "none", scrollTrigger: {
-            trigger: marco, start: "clamp(top bottom)", end: "clamp(bottom top)",
-            scrub: 0.5, invalidateOnRefresh: true,
-          },
-        });
-      });
+      aplicarParallax(5, 0.5);
+    });
+    medios.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+      aplicarParallax(9, 0.45);
     });
     // Filtros, galería y acordeones cambian la altura de la página.
     let cuadro = 0;
