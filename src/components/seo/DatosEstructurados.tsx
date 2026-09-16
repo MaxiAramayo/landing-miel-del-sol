@@ -82,7 +82,7 @@ function negocio() {
     email: CONTACTO.email,
     image: [
       `${SITIO.url}/fotos/apiario/apiario-propio.jpg`,
-      `${SITIO.url}/opengraph-image`,
+      `${SITIO.url}/brand/og-miel-del-sol.png?v=1`,
     ],
     logo: {
       "@type": "ImageObject",

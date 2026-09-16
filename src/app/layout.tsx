@@ -61,9 +61,9 @@ export const metadata: Metadata = {
     description: `Miel pura de abeja producida en ${SITIO.localidad}, ${SITIO.provincia}. Conocé las floraciones y pedí por WhatsApp.`,
     images: [
       {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
+        url: "/brand/og-miel-del-sol.png?v=1",
+        width: 1817,
+        height: 866,
         alt: `${SITIO.nombre} · ${SITIO.bajada}`,
       },
     ],
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Miel en ${SITIO.localidad} | Miel pura del monte | ${SITIO.nombre}`,
     description: `Miel pura de abeja producida en ${SITIO.localidad}, ${SITIO.provincia}. Pedidos por WhatsApp.`,
-    images: ["/opengraph-image"],
+    images: ["/brand/og-miel-del-sol.png?v=1"],
   },
   robots: {
     index: true,
